@@ -1,0 +1,25 @@
+{
+  "MQTT": {
+    "broker": "wss://127.0.0.1:9001/mqtt",
+    "base_topic": "/DF",
+    "QoS": 0
+  },
+  "python": {
+    "broker": "mqtt://127.0.0.1:1883",
+    "web": "http://localhost:8000"
+  },
+  "endpoint": {
+    "server": "http://digital-factory.io/fuseki",
+    "database": "VLFT",
+    "user": "admin",
+    "psw": "admin"
+  },
+  "repo": {
+    "model3d": "https://difactory.github.io/repository/models/AssemblyLine/GLB/",
+    "animation": "https://difactory.github.io/repository/",
+    "sparqlDir": "https://difactory.github.io/repository/sparql/"
+  },
+  "controller": {
+    "loopInterval": 50
+  }
+}

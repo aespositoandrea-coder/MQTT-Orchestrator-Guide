@@ -1,0 +1,142 @@
+{
+ "comment": "B1 -> PP -> B2 -> B2E -> PP2 -> B3 -> B3E -> UR1 -> Box",
+ "scene": "DFE_03_std.json",
+
+ "PAYLOAD": [
+  {"to": "stB1",  "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, -200]}]}},
+  {"to": "stB2",  "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 150]}]}},
+  {"to": "stB2E", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 150]}]}},
+  {"to": "stB3",  "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 160]}]}},
+  {"to": "stB3E", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 160]}]}}
+ ],
+
+ "LINES": [
+  {"name": "conveyor to a robot",
+   "comment": "it stops with a part at the end",
+   "for": [{"conveyor": "B1",  "sensor": "SensorPick"},
+           {"conveyor": "B2E", "sensor": "SensorStop"},
+           {"conveyor": "B3E", "sensor": "SensorEnd"}],
+   "steps": [
+    {"step": 10, "name": "stopped, with a part at the end", "initial": true},
+    {"step": 11, "name": "moves", "action": "conveyor.move()"},
+    {"step": 12, "name": "stops", "action": "conveyor.stop()"}],
+   "transitions": [
+    {"from": 10, "to": 11, "if": "conveyor.stopped() and not sensor.detecting()"},
+    {"from": 11, "to": 12, "if": "conveyor.moving() and sensor.detecting()"},
+    {"from": 12, "to": 10, "if": "conveyor.stopped()"}]},
+
+  {"name": "conveyor to a conveyor",
+   "comment": "it stops only when the next conveyor is full too",
+   "for": [{"conveyor": "B2", "sensor": "SensorZ2", "next_sensor": "SensorStop"},
+           {"conveyor": "B3", "sensor": "SensorZ3", "next_sensor": "SensorEnd"}],
+   "steps": [
+    {"step": 10, "name": "stopped, the next conveyor is full", "initial": true},
+    {"step": 11, "name": "moves", "action": "conveyor.move()"},
+    {"step": 12, "name": "stops", "action": "conveyor.stop()"}],
+   "transitions": [
+    {"from": 10, "to": 11, "if": "conveyor.stopped() and not next_sensor.detecting()"},
+    {"from": 11, "to": 12, "if": "conveyor.moving() and sensor.detecting() and next_sensor.detecting()"},
+    {"from": 12, "to": 10, "if": "conveyor.stopped()"}]},
+
+  {"name": "robot",
+   "for": [{"robot": "PP",  "pick": "SensorPick", "conveyor": "B1",  "place": "SensorPlace"},
+           {"robot": "PP2", "pick": "SensorStop", "conveyor": "B2E", "place": "SensorB3"}],
+   "steps": [
+    {"step": 20, "name": "waits for a part and a free place", "initial": true},
+    {"step": 21, "name": "takes the part", "part": "robot.parts", "action": "robot.move(); robot.parts += 1"},
+    {"step": 22, "name": "places the part", "part": "robot.parts"},
+    {"step": 23, "name": "goes back", "part": "robot.parts"},
+    {"step": 27, "name": "fault", "action": "stop_line('FAULT', robot.id + ' did not take the part at ' + pick.id)"},
+    {"step": 28, "name": "fault", "action": "stop_line('FAULT', robot.id + ' did not place the part at ' + place.id)"},
+    {"step": 29, "name": "fault", "action": "stop_line('FAULT', robot.id + ' does not end its movement')"}],
+   "transitions": [
+    {"from": 20, "to": 21, "if": "robot.stopped() and pick.detecting() and conveyor.stopped() and not place.detecting() and robot.parts < Controller.lot"},
+    {"from": 21, "to": 22, "if": "not pick.detecting()"},
+    {"from": 22, "to": 23, "if": "place.detecting()"},
+    {"from": 23, "to": 20, "if": "robot.stopped()"},
+    {"from": 21, "to": 27, "if": "robot.stopped() and pick.detecting()"},
+    {"from": 22, "to": 28, "if": "robot.stopped() and not place.detecting()"},
+    {"from": 21, "to": 29, "if": "20s/X21"},
+    {"from": 22, "to": 29, "if": "20s/X22"},
+    {"from": 23, "to": 29, "if": "20s/X23"}]},
+
+  {"name": "UR1",
+   "comment": "it puts every part in the next cell of the box; UR1.placed counts only the parts seen by the sensors of the box",
+   "steps": [
+    {"step": 30, "name": "waits for a part", "initial": true},
+    {"step": 31, "name": "takes the part", "part": "UR1.parts", "action": "UR1.move([{'variable': 'cell', 'value': UR1.parts + 1}]); UR1.parts += 1"},
+    {"step": 32, "name": "places the part in the box", "part": "UR1.parts"},
+    {"step": 33, "name": "goes back, the part is in the box", "part": "UR1.parts", "action": "UR1.placed += 1"},
+    {"step": 37, "name": "fault", "action": "stop_line('FAULT', 'UR1 did not take the part at SensorEnd')"},
+    {"step": 38, "name": "fault", "action": "stop_line('FAULT', 'the part taken by UR1 is not in the box')"},
+    {"step": 39, "name": "fault", "action": "stop_line('FAULT', 'UR1 does not end its movement')"}],
+   "transitions": [
+    {"from": 30, "to": 31, "if": "UR1.stopped() and SensorEnd.detecting() and B3E.stopped() and UR1.parts < Controller.lot"},
+    {"from": 31, "to": 32, "if": "not SensorEnd.detecting()"},
+    {"from": 32, "to": 33, "if": "SensorBox1.detecting() or SensorBox2.detecting()"},
+    {"from": 33, "to": 30, "if": "UR1.stopped()"},
+    {"from": 31, "to": 37, "if": "UR1.stopped() and SensorEnd.detecting()"},
+    {"from": 32, "to": 38, "if": "UR1.stopped()"},
+    {"from": 31, "to": 39, "if": "20s/X31"},
+    {"from": 32, "to": 39, "if": "20s/X32"},
+    {"from": 33, "to": 39, "if": "20s/X33"}]},
+
+  {"name": "part at the first robot",
+   "comment": "until the robot has taken the whole lot, a part must arrive at the sensor within 10 seconds (in VEB.js it takes 1 s)",
+   "for": [{"sensor": "SensorPick", "robot": "PP"}],
+   "steps": [
+    {"step": 70, "name": "a part is at the sensor, or the lot is over", "initial": true},
+    {"step": 71, "name": "waits for a part"},
+    {"step": 79, "name": "fault", "action": "stop_line('FAULT', 'no part arrives at ' + sensor.id)"}],
+   "transitions": [
+    {"from": 70, "to": 71, "if": "not sensor.detecting() and robot.parts < Controller.lot"},
+    {"from": 71, "to": 70, "if": "sensor.detecting()"},
+    {"from": 71, "to": 79, "if": "10s/X71"}]},
+
+  {"name": "part between two robots",
+   "comment": "a part moved by the robot before must arrive at the next robot within 30 seconds (in VEB.js it takes 16 s at most)",
+   "for": [{"sensor": "SensorStop", "before": "PP",  "robot": "PP2"},
+           {"sensor": "SensorEnd",  "before": "PP2", "robot": "UR1"}],
+   "steps": [
+    {"step": 70, "name": "a part is at the sensor, or no part is on the way", "initial": true},
+    {"step": 71, "name": "waits for a part"},
+    {"step": 79, "name": "fault", "action": "stop_line('FAULT', 'no part arrives at ' + sensor.id)"}],
+   "transitions": [
+    {"from": 70, "to": 71, "if": "not sensor.detecting() and before.parts > robot.parts"},
+    {"from": 71, "to": 70, "if": "sensor.detecting()"},
+    {"from": 71, "to": 79, "if": "30s/X71"}]},
+
+  {"name": "answer",
+   "comment": "every machine must answer to an event within 3 seconds",
+   "for": {"machine": "Machine"},
+   "steps": [
+    {"step": 1, "name": "answers", "initial": true},
+    {"step": 2, "name": "fault", "action": "stop_line('FAULT', machine.id + ' does not answer: ' + machine.state)"}],
+   "transitions": [
+    {"from": 1, "to": 2, "if": "'sent' in machine.state and machine.seconds() > 3"}]},
+
+  {"name": "end of the lot",
+   "steps": [
+    {"step": 1, "name": "the line works", "initial": true},
+    {"step": 2, "name": "end", "action": "stop_line('END', '%d parts in the box' % UR1.placed)"}],
+   "transitions": [
+    {"from": 1, "to": 2, "if": "UR1.placed == Controller.lot and UR1.stopped()"}]}
+ ],
+
+ "STOP": [
+  {"comment": "conveyors: they stop at once",
+   "for": {"conveyor": "Conveyor"},
+   "if": "conveyor.moving() or conveyor.state == 'sent move'",
+   "action": "conveyor.stop()"},
+
+  {"comment": "PP and PP2: they end the step that they are doing and stay there, a part in the gripper is not released",
+   "for": {"robot": "Robot"},
+   "if": "robot.moving() or robot.state == 'sent move'",
+   "action": "robot.stop()"},
+
+  {"comment": "UR1: the same",
+   "for": {"robot": "MachineTool"},
+   "if": "robot.moving() or robot.state == 'sent move'",
+   "action": "robot.stop()"}
+ ]
+}
