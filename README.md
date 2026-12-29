@@ -6,7 +6,31 @@ the project: the pick and place line in VEB.js, where the machines send events t
 
 Digital Factory, Prof. M. Urgo and W. Terkaj, Politecnico di Milano, A.Y. 2026/27. Author: Andrea Esposito.
 
-**To run the lines:** [Setup](#setup-once-windows), then [Run](#run).
+## Open the scenes in VEB.js
+
+| Line | Scene |
+|---|---|
+| Pick and place line | **[Open in VEB.js](https://digital-factory.io/vebjs/?inputscene=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/line_std/DFE_03_std&inputanim=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/line_std/DFE_03_std_anim&inputenv=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/line_std/DFE_03_std_env&repoMod3d=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/orchestrator/models/)** |
+| Line with AMRs | **[Open in VEB.js](https://digital-factory.io/vebjs/?inputscene=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/line_amr/DFE_03_amr_mqtt&inputanim=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/line_amr/DFE_03_amr_mqtt_anim&inputenv=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/line_amr/DFE_03_amr_mqtt_env&repoMod3d=https://raw.githubusercontent.com/aespositoandrea-coder/MQTT-Orchestrator-Guide/main/orchestrator/models/)** |
+
+The scenes and the 3D models are read from this repository. These links are for looking at the lines: the machines move only when the orchestrator sends them
+the messages, so to see a line at work follow the next section.
+
+## Run the lines on GitHub
+
+Nothing to install: broker, orchestrator and files run in a GitHub Codespace, a computer of GitHub that opens in the browser. A GitHub account is needed.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/aespositoandrea-coder/MQTT-Orchestrator-Guide)
+
+1. Press the button, then **Create codespace**. The first time it takes a few minutes.
+2. `serve.py` starts by itself in the terminal. If it asks for it, open the tab **PORTS**, right click on 8000 and on 9001 and choose **Port Visibility > Public**.
+3. In the terminal, `Ctrl`+click on the link after `scene:` of one line. Wait for the scene and press **Play** within two minutes. Keep the page visible.
+4. The terminal shows every MQTT message and, at the end, END or FAULT.
+5. To run again: `CTRL+C`, then `python serve.py`, and open the new scene. At the end stop the codespace from [github.com/codespaces](https://github.com/codespaces).
+
+To run the lines on your own computer see [Setup](#setup-once-windows) and [Run](#run).
+
+## The orchestrator
 
 The plant is run by a central orchestrator in a **star architecture**: the machines never trigger each other in
 cascade. Every StateChart publishes its state, the orchestrator decides what happens next and sends the events.
@@ -71,11 +95,12 @@ GRAFCET does not travel on MQTT: the messages are the ones of the course.
 
 ```
   README.md             this file
+  .devcontainer\        what a GitHub Codespace installs and starts
   network.json          ADDRESSES: protocol, host and port of the broker and of the web server
   serve.py              STARTS EVERYTHING: broker, web server, orchestrators, scenes
   orchestrator\
     orchestrator.py     THE ORCHESTRATOR, the same for every line: machines from the scene, grafcets, MQTT, log, Excel
-    broker\             configuration of the MQTT broker Mosquitto (1883 for the orchestrator, 9001 wss for VEB.js), certificates
+    broker\             configuration of the MQTT broker Mosquitto (1883 for the orchestrator, 9001 wss for VEB.js), certificates; mosquitto_codespace.conf for GitHub
     models\             3D models (.glb) of the scenes
   line_std\             line of the first part, with MQTT: B1 -> PP -> B2 -> B2E -> PP2 -> B3 -> B3E -> UR1 -> Box
     PAYLOAD&LINES_pick_and_place.json  THE FILE OF THE LINE
@@ -219,6 +244,8 @@ Positions and times of the robots are in their StateChart.
 
 ## Setup (once, Windows)
 
+Only to run the lines on your own computer. In a GitHub Codespace this is not needed.
+
 Download the repository from GitHub (**Code > Download ZIP**, then extract it) or clone it.
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/) with the **Python** extension,
@@ -268,11 +295,12 @@ An address is `protocol://host:port`. Protocols for the broker: `mqtt` (TCP), `m
 
 Before starting with new ports close the broker that is running: `Stop-Process -Name mosquitto`. If an address is wrong the orchestrator says which one and closes.
 
-## From GitHub
+## Addresses in a GitHub Codespace
 
-GitHub keeps the files and GitHub Pages can show the scenes to VEB.js, but neither of them runs Python or the broker. To run the lines download the
-repository, do the setup and start `serve.py`: `network.json` does not need changes. With the files on GitHub Pages the broker and the orchestrator
-still run on the computer of who presses Play, and the scene published must be the same version as the one downloaded.
+GitHub gives every port of a codespace a public address, `https://<name of the codespace>-<port>.app.github.dev`. `serve.py` finds out that it is in a codespace and
+gives VEB.js these addresses in place of the ones of `network.json`: `https://...-8000...` for the files and `wss://...-9001...` for the broker. No file has to be changed and no
+certificate is needed, because GitHub encrypts the connection. The orchestrator is in the codespace with the broker, so it uses `mqtt://127.0.0.1:1883`, where
+`127.0.0.1` is the codespace itself. The messages of VEB.js travel on the internet: every reaction of the line has the delay of the network.
 
 **Do not upload** the certificates (`orchestrator/broker/certs/*.pem`), `mkcert.exe` and the folders `logs` and `excel`. `.gitignore` excludes them when
 git is used; the page "Upload files" of GitHub does not read `.gitignore`, so they must be left out by hand.

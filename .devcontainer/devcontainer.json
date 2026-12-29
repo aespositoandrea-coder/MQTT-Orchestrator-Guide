@@ -1,0 +1,13 @@
+{
+  "name": "MQTT orchestrator",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {"ghcr.io/devcontainers/features/github-cli:1": {}},
+  "postCreateCommand": "sudo apt-get update; sudo apt-get install -y mosquitto && pip install -r requirements.txt",
+  "postAttachCommand": "python serve.py",
+  "forwardPorts": [8000, 9001],
+  "portsAttributes": {
+    "8000": {"label": "files for VEB.js", "onAutoForward": "silent"},
+    "9001": {"label": "MQTT broker for VEB.js", "onAutoForward": "silent"},
+    "1883": {"label": "MQTT broker for Python", "onAutoForward": "ignore"}
+  }
+}
