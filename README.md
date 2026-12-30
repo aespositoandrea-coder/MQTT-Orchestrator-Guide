@@ -316,6 +316,25 @@ Python. Not available: one transition with more steps before or after it (parall
 | property `parts` of `PP` | `PP.parts`: the scene gives the start value, the actions change it |
 | type `AMR` of the asset | `AMR` is the list of the machines of that type |
 
+What can be written in `if` and `action`:
+
+| Writing | Meaning | Example |
+|---|---|---|
+| `machine.state()` | the machine is in that state | `robot.stopped()` |
+| `not`, `and`, `or` | logical operators | `pick.detecting() and not place.detecting()` |
+| `==`, `!=`, `<`, `>`, `<=`, `>=`, `in` | comparison of values | `robot.parts < Controller.lot` |
+| `all(... for x in TYPE)` | true for all the machines of a type | `all(other.node != 'L' for other in AMR)` |
+| `machine.state` | complete name of the state, as a text | `'back' in UR1.state` |
+| `TYPE[n]` | machine number n of a type, starting from 0 | `SensorVolume[UR2.parts - 1].detecting()` |
+| `machine.event()` | sends an event, with the values of `PAYLOAD` | `conveyor.move()` |
+| `machine.event([...])` | sends an event with the values given by the rule | `UR1.move([{'variable': 'cell', 'value': 3}])` |
+| `=`, `+=`, `-=` | changes a property | `amr.load += 1` |
+| `;` | separates more actions, done in order | `robot.move(); robot.parts += 1` |
+| `stop_line(reason, text)` | stops the line, with reason `END` or `FAULT` | `stop_line('FAULT', robot.id + ' does not end its movement')` |
+
+The properties used as counters are `lot` (Controller: parts to bring into the box), `parts` and `placed` (robots: cycles started, parts seen in the box), `node`, `load` and
+`capacity` (AMRs: where it is, parts on board, their maximum number). A new property needs no declaration: write it in the scene and use it in a rule.
+
 A new type of machine (for example a press with the events `close` and
 `release`) needs only its asset in the scene and its sequence.
 
@@ -396,6 +415,26 @@ To let a robot end its whole cycle, remove its block from `STOP`. To start again
 | 6. COMMUNICATION | reads the two files and the addresses, receives the states, sends the events, writes the log |
 
 Positions and times of the robots are in their StateChart.
+
+## Change a line
+
+`orchestrator.py` does not change. After every change the check at the start says what is missing or misspelled.
+
+| To change | Where |
+|---|---|
+| the lot | `lot` of the `Controller`, in the scene: at most 10, the cells of the box |
+| the speed of a conveyor | its row in `PAYLOAD`, in the file of the line |
+| the speed of the AMRs | `speed` and `turnSpeed` in their `properties`, in the scene |
+| the movements of a robot | positions and times in its StateChart, in the scene |
+
+**Add a conveyor.** In the scene copy a conveyor with its sensor, change the names, add them also to the list `scene` at the beginning of the file and move the assets that come after it. In the
+file of the line add its speed to `PAYLOAD`, one row in the `for` of its sequence (`conveyor to a robot` or `conveyor to a conveyor`), and correct the row of the conveyor before it.
+
+**Add an AMR.** In the scene copy an AMR with its parts (chassis, clamps, jaws), change the name everywhere and add them to the list `scene`. In `node` write a free node, and in `position` and `rotation` the values of
+that node: if they are wrong, the check gives the right ones. The rules do not change, because the sequence is written for all the machines of type `AMR`.
+
+**Change the route.** Move a node: change its `position`. Add a node: write the new asset, add it to the list `scene` and write its name in `successors` of the node before it. Exclude a node: in `successors` of the node before it
+write the name of the node after it. Angles and times are calculated at the next start.
 
 ## Add a line
 
