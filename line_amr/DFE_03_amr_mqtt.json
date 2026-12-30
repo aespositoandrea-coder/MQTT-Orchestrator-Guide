@@ -77,7 +77,9 @@
   "SensorL.Rx",
   "SensorU.Rx",
   "Q3", "Q2", "Q1", "L", "N1", "N2", "U", "N3", "N4", "N5", "N6", "N7",
-  "SensorBox1", "SensorBox1.Rx", "SensorBox2", "SensorBox2.Rx"
+  "BoxSupports", "SensorCell1", "SensorCell2", "SensorCell3", "SensorCell4",
+  "SensorCell5", "SensorCell6", "SensorCell7", "SensorCell8", "SensorCell9",
+  "SensorCell10", "SensorL.Stand", "SensorL.Rx.Stand", "SensorU.Stand", "SensorU.Rx.Stand"
  ],
  "assets": [
   {
@@ -1093,18 +1095,6 @@
         "event": "release1",
         "to": "stUR1",
         "delay": 2902
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR1",
-        "delay": 3202
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR1",
-        "delay": 3602
        }
       ],
       "on": {
@@ -1438,100 +1428,118 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR1.link1",
-          "rotation": [
-           0,
-           2.04225,
-           0
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link2",
-          "rotation": [
-           0,
-           0,
-           -0.59559
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link3",
-          "rotation": [
-           0,
-           0,
-           -1.6012
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link4",
-          "rotation": [
-           0,
-           0,
-           0.626
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link5",
-          "rotation": [
-           0,
-           1.5708,
-           0
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link6",
-          "rotation": [
-           0,
-           0,
-           2.04225
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "3202": "moving_back_1"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 2902,
+       "end": 4854
+      }
+     },
+     "moving_back_1": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR1.link1",
+        "rotation": [
+         0,
+         2.04225,
+         0
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR1.link2",
+        "rotation": [
+         0,
+         0,
+         -0.59559
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link3",
+        "rotation": [
+         0,
+         0,
+         -1.6012
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link4",
+        "rotation": [
+         0,
+         0,
+         0.626
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link5",
+        "rotation": [
+         0,
+         1.5708,
+         0
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link6",
+        "rotation": [
+         0,
+         0,
+         2.04225
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR1",
+        "delay": 400
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -1629,13 +1637,7 @@
        "stop": "blocked"
       },
       "after": {
-       "4854": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 2902,
-       "end": 4854
+       "1652": "stopped"
       }
      },
      "moving_2": {
@@ -1759,18 +1761,6 @@
         "event": "release1",
         "to": "stUR1",
         "delay": 2902
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR1",
-        "delay": 3202
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR1",
-        "delay": 3602
        }
       ],
       "on": {
@@ -2104,100 +2094,118 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR1.link1",
-          "rotation": [
-           0,
-           1.64746,
-           0
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link2",
-          "rotation": [
-           0,
-           0,
-           -0.59559
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link3",
-          "rotation": [
-           0,
-           0,
-           -1.6012
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link4",
-          "rotation": [
-           0,
-           0,
-           0.626
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link5",
-          "rotation": [
-           0,
-           1.5708,
-           0
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR1.link6",
-          "rotation": [
-           0,
-           0,
-           1.64746
-          ],
-          "duration": 400,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "3202": "moving_back_2"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 2902,
+       "end": 4854
+      }
+     },
+     "moving_back_2": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR1.link1",
+        "rotation": [
+         0,
+         1.64746,
+         0
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR1.link2",
+        "rotation": [
+         0,
+         0,
+         -0.59559
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link3",
+        "rotation": [
+         0,
+         0,
+         -1.6012
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link4",
+        "rotation": [
+         0,
+         0,
+         0.626
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link5",
+        "rotation": [
+         0,
+         1.5708,
+         0
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR1.link6",
+        "rotation": [
+         0,
+         0,
+         1.64746
+        ],
+        "duration": 400,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR1",
+        "delay": 400
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -2295,13 +2303,7 @@
        "stop": "blocked"
       },
       "after": {
-       "4854": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 2902,
-       "end": 4854
+       "1652": "stopped"
       }
      },
      "blocked": {}
@@ -2316,7 +2318,7 @@
    },
    "properties": {
     "dock": "L",
-    "ORCHESTRATOR": "from the statechart: events move, stop = UR1.move(), UR1.stop(); states stopped, moving_1..2 = UR1.stopped(), UR1.moving(). The event stop leads to the state blocked. The variable cell of the event move chooses the movement: place 1 or 2 on the AMR. Data: parts = cycles started (start values, the rules change them)",
+    "ORCHESTRATOR": "from the statechart: events move, stop = UR1.move(), UR1.stop(); states stopped, moving_1..2, moving_back_1..2 = UR1.stopped(), UR1.moving(). It is in moving_back when the fingers are open and it goes back without a part: 'back' in UR1.state. The event stop leads to the state blocked. The variable cell of the event move chooses the movement: place 1 or 2 on the AMR. Data: parts = cycles started (start values, the rules change them)",
     "parts": 0
    },
    "successors": [
@@ -2949,36 +2951,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4367
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4687
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 5027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5467
        }
       ],
       "on": {
@@ -3500,100 +3472,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           2.9679,
-           0.0
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.38794
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -0.99262
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           0.80976
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           2.9679
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_1"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_1": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         2.9679,
+         0.0
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.38794
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -0.99262
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         0.80976
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         2.9679
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 340
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 660
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 1000
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1440
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -3973,13 +3981,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_2": {
@@ -4115,36 +4117,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4347
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4647
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4967
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5377
        }
       ],
       "on": {
@@ -4666,100 +4638,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           3.1764,
-           0.0
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.30077
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.23141
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           0.96126
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           3.1764
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_2"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_2": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         3.1764,
+         0.0
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.30077
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.23141
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         0.96126
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         3.1764
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 320
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 620
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 940
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1350
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -5139,13 +5147,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_3": {
@@ -5281,36 +5283,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4317
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4597
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4887
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5267
        }
       ],
       "on": {
@@ -5832,100 +5804,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           3.3929,
-           0.0
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.27408
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.30638
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           1.00966
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           3.3929
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_3"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_3": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         3.3929,
+         0.0
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.27408
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.30638
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         1.00966
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         3.3929
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 290
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 570
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 860
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1240
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -6305,13 +6313,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_4": {
@@ -6447,36 +6449,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4297
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4557
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4827
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5197
        }
       ],
       "on": {
@@ -6998,100 +6970,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           3.598,
-           0.0
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.29704
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.23417
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           0.96041
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           3.598
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_4"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_4": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         3.598,
+         0.0
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.29704
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.23417
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         0.96041
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         3.598
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 270
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 530
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 800
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1170
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -7471,13 +7479,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_5": {
@@ -7613,36 +7615,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4277
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4517
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4767
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5137
        }
       ],
       "on": {
@@ -8164,100 +8136,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           3.7766,
-           0.0
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.38117
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -0.99824
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           0.80863
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           3.7766
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_5"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_5": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         3.7766,
+         0.0
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.38117
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -0.99824
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         0.80863
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         3.7766
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 250
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 490
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 740
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1110
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -8637,13 +8645,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_6": {
@@ -8779,36 +8781,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4367
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4687
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 5027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5457
        }
       ],
       "on": {
@@ -9330,100 +9302,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           2.89739,
-           0.0
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.14869
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.81882
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           1.39682
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           2.89739
-          ],
-          "duration": 340,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_6"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_6": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         2.89739,
+         0.0
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.14869
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.81882
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         1.39682
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         2.89739
+        ],
+        "duration": 340,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 340
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 660
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 1000
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1430
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -9803,13 +9811,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_7": {
@@ -9945,36 +9947,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4347
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4647
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4967
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5437
        }
       ],
       "on": {
@@ -10496,100 +10468,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           3.1923,
-           0.0
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.13306
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -2.02561
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           1.58799
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           3.1923
-          ],
-          "duration": 320,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_7"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_7": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         3.1923,
+         0.0
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.13306
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -2.02561
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         1.58799
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         3.1923
+        ],
+        "duration": 320,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 320
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 620
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 940
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1410
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -10969,13 +10977,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_8": {
@@ -11111,36 +11113,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4317
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4597
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4887
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5377
        }
       ],
       "on": {
@@ -11662,100 +11634,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           3.5107,
-           0.0
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.13448
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -2.09764
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           1.66144
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           3.5107
-          ],
-          "duration": 290,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_8"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_8": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         3.5107,
+         0.0
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.13448
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -2.09764
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         1.66144
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         3.5107
+        ],
+        "duration": 290,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 290
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 570
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 860
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1350
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -12135,13 +12143,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_9": {
@@ -12277,36 +12279,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4297
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4557
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4837
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5307
        }
       ],
       "on": {
@@ -12828,100 +12800,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           3.7944,
-           0.0
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.1287
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -2.02827
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           1.58617
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           3.7944
-          ],
-          "duration": 270,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_9"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_9": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         3.7944,
+         0.0
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.1287
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -2.02827
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         1.58617
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         3.7944
+        ],
+        "duration": 270,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 270
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 530
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 810
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1280
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -13301,13 +13309,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "moving_10": {
@@ -13443,36 +13445,6 @@
         "event": "release1",
         "to": "stUR2",
         "delay": 3777
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick1",
-        "to": "stUR2",
-        "delay": 4027
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick2",
-        "to": "stUR2",
-        "delay": 4277
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick3",
-        "to": "stUR2",
-        "delay": 4517
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick4",
-        "to": "stUR2",
-        "delay": 4767
-       },
-       {
-        "action": "sendEvent",
-        "event": "toPick5",
-        "to": "stUR2",
-        "delay": 5187
        }
       ],
       "on": {
@@ -13994,100 +13966,136 @@
          }
         ]
        },
-       "toPick1": {
-        "actions": [
-         {
-          "action": "moveTo",
-          "target": "UR2.link1",
-          "rotation": [
-           0.0,
-           4.0088,
-           0.0
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           86.05,
-           0
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link2",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.14122
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           65.85,
-           54
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link3",
-          "rotation": [
-           0.0,
-           0.0,
-           -1.82341
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           243.65,
-           23.6
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link4",
-          "rotation": [
-           0.0,
-           0.0,
-           1.39382
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           213,
-           -8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link5",
-          "rotation": [
-           0.0,
-           1.5708,
-           0.0
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           42.6,
-           40.8
-          ]
-         },
-         {
-          "action": "moveTo",
-          "target": "UR2.link6",
-          "rotation": [
-           0.0,
-           0.0,
-           4.0088
-          ],
-          "duration": 250,
-          "position": [
-           0,
-           40.8,
-           42.6
-          ]
-         }
+       "stop": "blocked"
+      },
+      "after": {
+       "4027": "moving_back_10"
+      },
+      "meta": {
+       "grip": 450,
+       "lift": 1050,
+       "release": 3777,
+       "end": 6916
+      }
+     },
+     "moving_back_10": {
+      "entry": [
+       {
+        "action": "moveTo",
+        "target": "UR2.link1",
+        "rotation": [
+         0.0,
+         4.0088,
+         0.0
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         86.05,
+         0
         ]
        },
+       {
+        "action": "moveTo",
+        "target": "UR2.link2",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.14122
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         65.85,
+         54
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link3",
+        "rotation": [
+         0.0,
+         0.0,
+         -1.82341
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         243.65,
+         23.6
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link4",
+        "rotation": [
+         0.0,
+         0.0,
+         1.39382
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         213,
+         -8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link5",
+        "rotation": [
+         0.0,
+         1.5708,
+         0.0
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         42.6,
+         40.8
+        ]
+       },
+       {
+        "action": "moveTo",
+        "target": "UR2.link6",
+        "rotation": [
+         0.0,
+         0.0,
+         4.0088
+        ],
+        "duration": 250,
+        "position": [
+         0,
+         40.8,
+         42.6
+        ]
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick2",
+        "to": "stUR2",
+        "delay": 250
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick3",
+        "to": "stUR2",
+        "delay": 490
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick4",
+        "to": "stUR2",
+        "delay": 740
+       },
+       {
+        "action": "sendEvent",
+        "event": "toPick5",
+        "to": "stUR2",
+        "delay": 1160
+       }
+      ],
+      "on": {
        "toPick2": {
         "actions": [
          {
@@ -14467,13 +14475,7 @@
        "stop": "blocked"
       },
       "after": {
-       "6916": "stopped"
-      },
-      "meta": {
-       "grip": 450,
-       "lift": 1050,
-       "release": 3777,
-       "end": 6916
+       "2889": "stopped"
       }
      },
      "blocked": {}
@@ -14488,7 +14490,7 @@
    },
    "properties": {
     "dock": "U",
-    "ORCHESTRATOR": "from the statechart: events move, stop = UR2.move(), UR2.stop(); states stopped, moving_1..10 = UR2.stopped(), UR2.moving(). The event stop leads to the state blocked. The variable cell of the event move chooses the movement: cell 1..10 of the box. Data: parts = cycles started, placed = parts seen in the box (start values, the rules change them)",
+    "ORCHESTRATOR": "from the statechart: events move, stop = UR2.move(), UR2.stop(); states stopped, moving_1..10, moving_back_1..10 = UR2.stopped(), UR2.moving(). It is in moving_back when the fingers are open and it goes back without a part: 'back' in UR2.state. The event stop leads to the state blocked. The variable cell of the event move chooses the movement: cell 1..10 of the box. Data: parts = cycles started, placed = parts seen in the box (start values, the rules change them)",
     "parts": 0,
     "placed": 0
    },
@@ -15747,21 +15749,56 @@
    "properties": {"ORCHESTRATOR": "node of the AMRs: position and next node (successors)"}},
   {"id": "N7", "type": "https://w3id.org/ontoeng/factory#BufferRestingPosition", "position": [-1315, 0, -900], "placementRelTo": "building", "successors": ["Q3"],
    "properties": {"ORCHESTRATOR": "node of the AMRs: position and next node (successors)"}},
-  {"id": "SensorBox1", "type": "https://w3id.org/ontoeng/factory#SensorBarrier", "representations": [{"file": "Sensor.glb", "unit": 1}],
-   "position": [2131, 36, 835], "rotation": [4.71, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
-   "statechart": {"id": "stSensorBox1", "initial": "Idle", "states": {
-    "Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}},
-    "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}, "after": {"500": "Idle"}}}},
-   "properties": {"ORCHESTRATOR": "from the statechart: Detecting for 0.5 s when a part arrives in one of the cells 1-5 of the box; the beam is between the fingers of UR2, so it sees only the part"}},
-  {"id": "SensorBox1.Rx", "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver", "representations": [{"file": "Sensor2.glb", "unit": 1}],
-   "position": [0, -565, 0], "rotation": [3.14159265358979, 0, 0], "placementRelTo": "SensorBox1", "parentObject": "SensorBox1"},
-  {"id": "SensorBox2", "type": "https://w3id.org/ontoeng/factory#SensorBarrier", "representations": [{"file": "Sensor.glb", "unit": 1}],
-   "position": [2269, 36, 835], "rotation": [4.71, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
-   "statechart": {"id": "stSensorBox2", "initial": "Idle", "states": {
-    "Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}},
-    "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}, "after": {"500": "Idle"}}}},
-   "properties": {"ORCHESTRATOR": "from the statechart: Detecting for 0.5 s when a part arrives in one of the cells 6-10 of the box; the beam is between the fingers of UR2, so it sees only the part"}},
-  {"id": "SensorBox2.Rx", "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver", "representations": [{"file": "Sensor2.glb", "unit": 1}],
-   "position": [0, -565, 0], "rotation": [3.14159265358979, 0, 0], "placementRelTo": "SensorBox2", "parentObject": "SensorBox2"}
+  {"id": "BoxSupports", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "BoxSupports.glb", "unit": 1}],
+   "position": [2200, 12.5, 1100], "rotation": [0, 0, 0], "placementRelTo": "building",
+   "properties": {"mass": 0, "restitution": 0.1, "friction": 0.95, "MotionType": "STATIC"}},
+  {"id": "SensorCell1", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2131, 12.5, 910], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell1", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 1 of the box. In the rules: SensorVolume[0].detecting()"}},
+  {"id": "SensorCell2", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2131, 12.5, 1005], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell2", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 2 of the box. In the rules: SensorVolume[1].detecting()"}},
+  {"id": "SensorCell3", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2131, 12.5, 1100], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell3", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 3 of the box. In the rules: SensorVolume[2].detecting()"}},
+  {"id": "SensorCell4", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2131, 12.5, 1195], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell4", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 4 of the box. In the rules: SensorVolume[3].detecting()"}},
+  {"id": "SensorCell5", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2131, 12.5, 1290], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell5", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 5 of the box. In the rules: SensorVolume[4].detecting()"}},
+  {"id": "SensorCell6", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2269, 12.5, 910], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell6", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 6 of the box. In the rules: SensorVolume[5].detecting()"}},
+  {"id": "SensorCell7", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2269, 12.5, 1005], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell7", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 7 of the box. In the rules: SensorVolume[6].detecting()"}},
+  {"id": "SensorCell8", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2269, 12.5, 1100], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell8", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 8 of the box. In the rules: SensorVolume[7].detecting()"}},
+  {"id": "SensorCell9", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2269, 12.5, 1195], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell9", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 9 of the box. In the rules: SensorVolume[8].detecting()"}},
+  {"id": "SensorCell10", "type": "https://w3id.org/ontoeng/factory#SensorVolume", "representations": [{"file": "PresenceSensor.glb", "unit": 1}],
+   "position": [2269, 12.5, 1290], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
+   "statechart": {"id": "stSensorCell10", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
+   "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 10 of the box. In the rules: SensorVolume[9].detecting()"}},
+  {"id": "SensorL.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand.glb", "unit": 1}],
+   "position": [375, 0, -1795.9], "rotation": [0, 0, 0], "placementRelTo": "building"},
+  {"id": "SensorL.Rx.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStandReceiver.glb", "unit": 1}],
+   "position": [373.5, 0, -1354.8], "rotation": [0, 0, 0], "placementRelTo": "building"},
+  {"id": "SensorU.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand.glb", "unit": 1}],
+   "position": [2727.6, 0, 1100], "rotation": [0, 1.5708, 0], "placementRelTo": "building"},
+  {"id": "SensorU.Rx.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStandReceiver.glb", "unit": 1}],
+   "position": [3168.75, 0, 1101.8], "rotation": [0, 1.5708, 0], "placementRelTo": "building"}
  ]
 }

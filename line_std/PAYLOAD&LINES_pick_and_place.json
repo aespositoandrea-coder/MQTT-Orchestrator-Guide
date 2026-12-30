@@ -61,7 +61,7 @@
     {"from": 23, "to": 29, "if": "20s/X23"}]},
 
   {"name": "UR1",
-   "comment": "it puts every part in the next cell of the box; UR1.placed counts only the parts seen by the sensors of the box",
+   "comment": "it puts every part in the next cell of the box; UR1.placed counts only the parts seen by the sensors of the box: SensorVolume = the ten sensors, in the order of the cells",
    "steps": [
     {"step": 30, "name": "waits for a part", "initial": true},
     {"step": 31, "name": "takes the part", "part": "UR1.parts", "action": "UR1.move([{'variable': 'cell', 'value': UR1.parts + 1}]); UR1.parts += 1"},
@@ -73,7 +73,7 @@
    "transitions": [
     {"from": 30, "to": 31, "if": "UR1.stopped() and SensorEnd.detecting() and B3E.stopped() and UR1.parts < Controller.lot"},
     {"from": 31, "to": 32, "if": "not SensorEnd.detecting()"},
-    {"from": 32, "to": 33, "if": "SensorBox1.detecting() or SensorBox2.detecting()"},
+    {"from": 32, "to": 33, "if": "SensorVolume[UR1.parts - 1].detecting()"},
     {"from": 33, "to": 30, "if": "UR1.stopped()"},
     {"from": 31, "to": 37, "if": "UR1.stopped() and SensorEnd.detecting()"},
     {"from": 32, "to": 38, "if": "UR1.stopped()"},

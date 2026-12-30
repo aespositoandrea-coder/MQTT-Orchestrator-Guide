@@ -33,6 +33,8 @@ Digital Factory, Prof. M. Urgo and W. Terkaj, Politecnico di Milano, A.Y. 2026/2
 2. Wait until the page says "Ready" (about 30 s).
 3. Press **Play** in the scene and keep the page visible.
 
+If VEB.js does not reach the broker, after 30 s the page opens the scene again by itself.
+
 The column on the right shows every message that the scene and the orchestrator exchange, and every step of the rules. At the end the page shows END or FAULT and
 gives the Excel file and the log of the run.
 
@@ -108,7 +110,7 @@ Only one line: `python serve.py line_std` or `python serve.py line_amr`. The bro
 
 ### 4. Check the installation
 
-With the files as they are downloaded, both lines must end with `END 10 parts in the box`. The reference runs in VEB.js (28 December 2026) took 80.5 s (pick and place line) and 95.3 s (line with AMRs) from Play to END.
+With the files as they are downloaded, both lines must end with `END 10 parts in the box`. From Play to END the pick and place line takes 80.3 s and the line with AMRs 84.6 s in simulation; in VEB.js with the broker on the same computer the difference is less than 1 s, from the links it is 5-10 %.
 The time is in the sheet `Summary` of the Excel file.
 
 | What happens | Why | What to do |
@@ -351,7 +353,7 @@ The line does not start:
 | a machine does not answer to an event (sequence `answer`) | 3 s | `FAULT B2 does not answer: sent move` |
 | a robot or an AMR does not end its movement (`20s/X21`) | 20 s for each step | `FAULT PP does not end its movement` |
 | a robot does not take or place the part | end of the cycle | `FAULT PP did not take the part at SensorPick` |
-| a part does not arrive in the box (seen by `SensorBox1`, `SensorBox2`) | end of the cycle of the robot | `FAULT a part of AMR1 is not in the box` |
+| a part does not arrive in the box (seen by the sensor of its cell, `SensorCell1` ... `SensorCell10`) | end of the cycle of the robot | `FAULT a part of AMR1 is not in the box` |
 | an AMR is at the node `L` but `SensorL` does not see it | 3 s | `FAULT SensorL does not see AMR1` |
 | no part arrives at the first robot, but the lot is not over (sequence `part at the first robot`) | 10 s | `FAULT no part arrives at SensorPick` |
 | a part moved by a robot does not arrive at the next one (sequence `part between two robots`) | 30 s | `FAULT no part arrives at SensorStop` |
@@ -360,10 +362,17 @@ The last two find a part that fell or is blocked on a conveyor. If only one part
 taken all the others. The limits are longer than the longest wait measured in VEB.js (1 s and 16 s): with longer or slower conveyors they must be changed.
 To try it in VEB.js: write `"lot": 11` in the Controller of the scene, where the parts are 10.
 
+**A robot says when it has released the part.** In the line with AMRs the cycle of UR1 and UR2 has two states, with the same movements as before: `moving_2` (takes the part, places it, opens the fingers) and
+`moving_back_2` (goes back, without a part). When the scene publishes `{"id": "UR1", "state": "moving_back_2"}` the orchestrator sends the AMR away at once, and does not wait until the robot is back:
+```
+{"from": 52, "to": 50, "if": "'back' in UR1.state or UR1.stopped()"}
+```
+In the rules the state is read up to the first `_`, so `UR1.moving()` is true in both states; `UR1.state` is the complete name. With this change the lot takes 84.6 s instead of 95.7 s (simulation).
+
 **Count of the parts.** `END` comes when `Controller.lot` parts have been **seen in the box**, not when the robot has done `lot` cycles: `parts` = cycles started,
-`placed` = parts seen by the two barriers of the box (`SensorBox1` cells 1-5, `SensorBox2` cells 6-10). In VEB.js a barrier does not see a part held by a
-gripper, but it sees the fingers: for this reason the beams are in the middle of the cells, between the two fingers, and see a part only when it is released.
-`Detecting` goes back to `Idle` after 0.5 s, because the part stays in the beam.
+`placed` = parts seen by the ten presence sensors of the box, one in the support of each cell (`SensorCell1` ... `SensorCell10`, type `SensorVolume`). In the rules `SensorVolume` is the list of
+the ten sensors, in the order of the cells: `SensorVolume[UR2.parts - 1].detecting()` = there is a part in the cell that UR2 is filling. VEB.js does not see a part held by a gripper: the sensor sees it when the
+fingers release it.
 To try it in VEB.js: write `"load": 1` in `AMR1` of the scene: the orchestrator believes that there is a part that is not there.
 
 Then the orchestrator does what is written in `STOP` and ends:
