@@ -9,7 +9,7 @@
   "MQTT": {
     "broker": "wss://broker.hivemq.com:8884/mqtt",
     "base_topic": "/DF",
-    "QoS": 0
+    "QoS": 1
   },
   "endpoint": {
     "server": "http://digital-factory.io/fuseki",

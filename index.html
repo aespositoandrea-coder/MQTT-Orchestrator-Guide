@@ -54,8 +54,9 @@ orchestrator.onmessage = ({ data }) => {
         const scene = site + folder + "/" + data.scene;
         document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + scene + ".js%256Fn?/" + data.name + "&inputanim=" + scene
             + "_anim&inputenv=" + scene + "_env&inputconfig=" + site + "network_web&repoMod3d=" + site + "orchestrator/models/";
-        status.textContent = "Orchestrator ready: wait for the scene, then press Play. Keep this page visible.";
+        status.textContent = "Loading the scene ...";
     }
+    if (data.ready) status.textContent = "Ready: press Play in the scene and keep this page visible.";
     if (data.over) {
         const link = (text, href, download) => Object.assign(document.createElement("a"), { textContent: text, href }, download && { download });
         const [excel, messages] = Object.entries(data.files).map(([name, file], i) => link(["Excel file", "Log"][i], URL.createObjectURL(new Blob([file])), name));

@@ -25,7 +25,7 @@ async function start({ site, folder, file }) {
     line.PAYLOAD = line.PAYLOAD.map(value => network.PAYLOAD.find(web => web.to == value.to && web.event.type == value.event.type) || value);
     python.FS.writeFile("/line/line.json", JSON.stringify(line));
     const scene = line.scene.replace(".json", "");
-    await copy(folder + "/" + scene + ".json", "/line/" + scene + ".json");
+    const { assets } = JSON.parse(await copy(folder + "/" + scene + ".json", "/line/" + scene + ".json"));
 
     python.runPython("import sys; sys.path.insert(0, '/orchestrator')");
     const orchestrator = python.pyimport("orchestrator");
@@ -36,8 +36,26 @@ async function start({ site, folder, file }) {
     const topic = network.MQTT.base_topic + "/" + name + "/controller";
     orchestrator.line.set("topic", topic);
 
-    const client = mqtt.connect(network.MQTT.broker, { protocolVersion: 4, reconnectPeriod: 0 });
-    orchestrator.client = { publish: (to, text) => client.publish(to, text) };
+    const client = mqtt.connect(network.MQTT.broker, { protocolVersion: 4, reconnectPeriod: 0 }), qos = network.MQTT.QoS;
+    orchestrator.client = { publish: (to, text) => client.publish(to, text, { qos }) };
+
+    // VEB.js does not subscribe again if it opens the scene before it is connected, and then it receives nothing. So, before Play,
+    // a conveyor is asked to move at speed 0: if it answers the line is ready, if not the page opens the scene again.
+    const conveyor = assets.find(asset => asset.statechart && asset.type.endsWith("#Conveyor"));
+    const ask = type => client.publish(topic, JSON.stringify({ to: conveyor.statechart.id, event: { type, payload: [{ variable: "velocity", value: [0, 0, 0] }] } }), { qos });
+    let ready = false, wait;
+    const prove = ({ id, state }) => {
+        if (id == "Controller") {
+            clearTimeout(wait);
+            if (state != "idle") ready = true;                    // Play already pressed: nothing more to prove
+            else wait = setTimeout(() => { ask("move"); wait = setTimeout(() => postMessage({ scene, name }), 4000); }, 1500);
+        } else if (id == conveyor.id && state == "moving") {
+            clearTimeout(wait);
+            ready = true;
+            ask("stop");
+            postMessage({ ready });
+        }
+    };
     let cycle;
     const run = action => {                                       // as the loop of main() in orchestrator.py
         if (orchestrator.over) return;
@@ -49,11 +67,15 @@ async function start({ site, folder, file }) {
         postMessage({ over: orchestrator.over, files: { [excel]: python.FS.readFile("/line/excel/" + excel), [log]: python.FS.readFile("/line/" + log) } });
         setTimeout(() => client.end(), 1000);
     };
-    client.on("message", (from, payload) => run(() => orchestrator.on_message(python.toPy(JSON.parse(payload.toString())))));
+    client.on("message", (from, payload) => {
+        const message = JSON.parse(payload.toString());
+        run(() => orchestrator.on_message(python.toPy(message)));
+        if (!ready) prove(message);
+    });
     client.on("error", stop);
     client.on("close", () => { if (!orchestrator.over) { clearInterval(cycle); say("Connection with the broker lost: open the page again"); } });
-    client.on("connect", () => client.subscribe(topic + "/sensors", () => {
-        say("Orchestrator ready on " + network.MQTT.broker + " " + topic + " - press Play in the scene");
+    client.on("connect", () => client.subscribe(topic + "/sensors", { qos }, () => {
+        say("Orchestrator ready on " + network.MQTT.broker + " " + topic);
         cycle = setInterval(() => run(() => orchestrator.run_line()), 10);
         postMessage({ scene, name });                             // now the page opens the scene
     }));
