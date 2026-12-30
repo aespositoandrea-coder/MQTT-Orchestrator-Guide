@@ -1,0 +1,21 @@
+{
+  "MQTT": {
+    "broker": "wss://broker.hivemq.com:8884/mqtt",
+    "base_topic": "/DF",
+    "QoS": 0
+  },
+  "endpoint": {
+    "server": "http://digital-factory.io/fuseki",
+    "database": "VLFT",
+    "user": "admin",
+    "psw": "admin"
+  },
+  "repo": {
+    "model3d": "https://difactory.github.io/repository/models/AssemblyLine/GLB/",
+    "animation": "https://difactory.github.io/repository/",
+    "sparqlDir": "https://difactory.github.io/repository/sparql/"
+  },
+  "controller": {
+    "loopInterval": 50
+  }
+}

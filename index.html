@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MQTT orchestrator for production lines</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 14px Calibri, "Segoe UI", sans-serif; color: #222; background: #fff; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 8px 14px; border-bottom: 1px solid #c8d0d8; }
+  header b { color: #1f4e79; }
+  header a { color: #1f4e79; }
+  header a.open { color: #222; font-weight: bold; text-decoration: none; }
+  #status { margin-left: auto; }
+  main { flex: 1; display: flex; min-height: 0; }
+  iframe { flex: 1; border: 0; min-width: 0; }
+  #log { width: 30%; max-width: 460px; margin: 0; padding: 8px 10px; overflow: auto; box-sizing: border-box; border-left: 1px solid #c8d0d8; background: #f7f7f7;
+         font: 11px/1.45 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 800px) { main { flex-direction: column; } #log { width: 100%; max-width: none; height: 30%; border-left: 0; border-top: 1px solid #c8d0d8; } }
+</style>
+</head>
+<body>
+<header>
+  <b>MQTT orchestrator</b>
+  <a href="?line=line_std">Pick and place line</a>
+  <a href="?line=line_amr">Line with AMRs</a>
+  <a href="https://github.com/aespositoandrea-coder/MQTT-Orchestrator-Guide">Repository</a>
+  <span id="status">Loading the orchestrator ...</span>
+</header>
+<main>
+  <iframe id="scene" title="Scene in VEB.js" allow="fullscreen"></iframe>
+  <pre id="log"></pre>
+</main>
+<script type="module">
+// A line = its folder and its file. The orchestrator runs in orchestrator_web.js, the scene in VEB.js; they talk only through the MQTT broker.
+const LINES = { line_std: "PAYLOAD&LINES_pick_and_place.json", line_amr: "PAYLOAD&LINES_amr.json" };
+
+const asked = new URLSearchParams(location.search).get("line");
+const folder = asked in LINES ? asked : "line_std";
+const site = new URL(".", location.href.split("?")[0]).href;       // the address of this page, on GitHub Pages
+const status = document.getElementById("status"), log = document.getElementById("log");
+document.querySelector(`a[href="?line=${folder}"]`).className = "open";
+
+const orchestrator = new Worker("orchestrator/orchestrator_web.js", { type: "module" });
+orchestrator.postMessage({ site, folder, file: LINES[folder] });
+orchestrator.onerror = () => status.textContent = "The orchestrator does not start: use an updated Chrome or Edge";
+orchestrator.onmessage = ({ data }) => {
+    if (data.text) {
+        const last = log.scrollTop + log.clientHeight > log.scrollHeight - 40;
+        log.append(data.text + "\n");
+        if (last) log.scrollTop = log.scrollHeight;
+    }
+    if (data.name) {
+        // VEB.js gives to the scene the last word of its address: ".js%6Fn?/NAME" is the file .json, opened with the name of this visitor
+        const scene = site + folder + "/" + data.scene;
+        document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + scene + ".js%256Fn?/" + data.name + "&inputanim=" + scene
+            + "_anim&inputenv=" + scene + "_env&inputconfig=" + site + "network_web&repoMod3d=" + site + "orchestrator/models/";
+        status.textContent = "Orchestrator ready: wait for the scene, then press Play. Keep this page visible.";
+    }
+    if (data.over) {
+        const excel = Object.assign(document.createElement("a"), { textContent: "Excel file", download: data.excel, href: URL.createObjectURL(new Blob([data.data])) });
+        const again = Object.assign(document.createElement("a"), { textContent: "Run again", href: "?line=" + folder });
+        status.replaceChildren(data.over + " \u00a0 ", excel, " \u00a0 ", again);
+    }
+};
+</script>
+</body>
+</html>
