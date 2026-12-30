@@ -10,7 +10,7 @@ Digital Factory, Prof. M. Urgo and W. Terkaj, Politecnico di Milano, A.Y. 2026/2
 
 **Contents:** [Two ways to run the lines](#two-ways-to-run-the-lines) · [A. From the link](#a-from-the-link) · [B. On your computer](#b-on-your-computer) ·
 [Addresses: what to change and where](#addresses-what-to-change-and-where) · [How the pieces talk](#how-the-pieces-talk) · [The orchestrator](#the-orchestrator) ·
-[Add a line](#add-a-line) · [Files](#files)
+[Add a line](#add-a-line) · [Improvements with respect to the first part](#improvements-with-respect-to-the-first-part) · [Files](#files)
 
 ## Two ways to run the lines
 
@@ -110,7 +110,7 @@ Only one line: `python serve.py line_std` or `python serve.py line_amr`. The bro
 
 ### 4. Check the installation
 
-With the files as they are downloaded, both lines must end with `END 10 parts in the box`. From Play to END the pick and place line takes 80.3 s and the line with AMRs 84.6 s in simulation; in VEB.js with the broker on the same computer the difference is less than 1 s, from the links it is 5-10 %.
+With the files as they are downloaded, both lines must end with `END 10 parts in the box`. In VEB.js, with the broker on the same computer, the pick and place line took 80.5 s from Play to END and the line with AMRs 84.6 s (30 December 2026). From the links the times are 5-10 % longer.
 The time is in the sheet `Summary` of the Excel file.
 
 | What happens | Why | What to do |
@@ -367,7 +367,7 @@ To try it in VEB.js: write `"lot": 11` in the Controller of the scene, where the
 ```
 {"from": 52, "to": 50, "if": "'back' in UR1.state or UR1.stopped()"}
 ```
-In the rules the state is read up to the first `_`, so `UR1.moving()` is true in both states; `UR1.state` is the complete name. With this change the lot takes 84.6 s instead of 95.7 s (simulation).
+In the rules the state is read up to the first `_`, so `UR1.moving()` is true in both states; `UR1.state` is the complete name. With this change the lot takes 84.6 s instead of 95.4 s (VEB.js, broker on the same computer).
 
 **Count of the parts.** `END` comes when `Controller.lot` parts have been **seen in the box**, not when the robot has done `lot` cycles: `parts` = cycles started,
 `placed` = parts seen by the ten presence sensors of the box, one in the support of each cell (`SensorCell1` ... `SensorCell10`, type `SensorVolume`). In the rules `SensorVolume` is the list of
@@ -406,6 +406,56 @@ Positions and times of the robots are in their StateChart.
 3. one row in `serve.py`, lines 28-31: `"line_new": ("PAYLOAD&LINES_new", "<scene>"),`.
 
 Then `python serve.py line_new`. The check at the start says what is missing or misspelled.
+
+## Improvements with respect to the first part
+
+The first part is the pick and place line of [DFE-project-work](https://github.com/aespositoandrea-coder/DFE-project-work). It brought the ten parts into the box, but its control was difficult to change:
+
+- 15 machines had 19 direct links: every StateChart contained the names of other machines;
+- the sensors took decisions: they stopped conveyors, started robots and counted the parts;
+- the lot of ten parts was written as states repeated ten times, in four StateCharts;
+- an event could be lost if the robot was not ready, and a part not taken gave no message.
+
+Now a StateChart describes what a machine **can do**, and the rules of the orchestrator decide **when**.
+
+**3D models and layout**
+
+| Asset | Line | Change | Reason |
+|---|---|---|---|
+| Conveyors, robots, sensors, parts, box, grid | pick and place | none: same models, same positions | they worked, and the two versions can be compared |
+| Controller | both | new `ControlCabinet.glb` | it receives Play and holds the lot; VEB.js creates an asset only if it has a 3D model |
+| Box | both | ten supports `BoxSupports.glb`, ten sensors `PresenceSensor.glb` | to count the parts that are really in the box |
+| B2, B2E, B3, B3E, PP, PP2 and their sensors | AMR | removed | the AMRs transport the parts |
+| UR1 | AMR | moved to the end of the conveyor, on a second pedestal | it loads the AMRs |
+| UR2 | AMR | new, same model as UR1, in the place UR1 had | the descents into the ten cells were already verified |
+| AMR1, AMR2, AMR3 | AMR | new `AMR_MiR250_s50.glb`: a MiR250 in scale 1:2 with two clamps | a real vehicle as reference; the clamps hold the parts during the travel |
+| SensorL, SensorU | AMR | new, on the stands `SensorStand.glb`, `SensorStandReceiver.glb` | they confirm that the AMR is in front of the robot |
+| Nodes of the route | AMR | twelve new assets without a 3D model: only the orchestrator uses them | the route is part of the digital model |
+
+**StateCharts of the pick and place line**
+
+| Machine | First part | Now | Reason |
+|---|---|---|---|
+| Controller | not present: Play started B1 | `idle`, `started` | Play starts the orchestrator, which starts the machines |
+| B1 | 3 states | `stopped`, `moving`; the speed is a variable | one StateChart for all the conveyors |
+| B2, B3 | 4 states | as B1 | the states `wait` and `off` contained decisions about the line |
+| B2E, B3E | 6 states; they stopped and restarted B2 and B3 | as B1 | a conveyor must not command another conveyor |
+| Sensors | from 2 to 42 states; they counted and commanded | `Idle`, `Detecting` | a sensor only says if a part is there |
+| PP, PP2 | `init`, `rest`, `pick`, `place`, `back` | `homing`, `stopped`, `moving`, `blocked` | one event starts the whole cycle; the robot can be stopped after a fault |
+| UR1 | 41 states | no StateChart: its joints receive the event | no intermediate step between orchestrator and joints |
+| Joints of UR1 (six) | 161 states each, the ten paths in a fixed order | `stopped`, `moving_1` ... `moving_10`, `blocked` | the message chooses the cell; the positions are the same |
+
+**Result**
+
+| | First part | Now |
+|---|---|---|
+| Place of the logic | 21 StateCharts | one line file |
+| States in the StateCharts | 1146 | 126 |
+| Links between machines | 19, and 7 inside UR1 | 0 |
+| To change the lot | rewrite four StateCharts | change one number |
+| Cycle of PP | 5.2 s | 4.7 s |
+
+The only links between machines that remain are the interlocks of the scenes opened from the links (see [Limits of the link](#limits-of-the-link)).
 
 ## Files
 
