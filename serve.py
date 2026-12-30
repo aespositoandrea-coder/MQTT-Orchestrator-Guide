@@ -53,7 +53,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def is_here(address):
-    return parts_of(address)[1] in ("localhost", "127.0.0.1")
+    """is it the address of this computer? localhost, 127.0.0.1, its name or its IP address: only here a program can use it"""
+    try:
+        with socket.socket() as test:
+            test.bind((parts_of(address)[1], 0))
+        return True
+    except OSError:
+        return False
 
 
 def answers(address):

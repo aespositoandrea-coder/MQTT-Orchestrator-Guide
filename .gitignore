@@ -1,4 +1,4 @@
-# Certificates and keys: every user makes their own with mkcert (see Setup in the README). NEVER upload them.
+# Certificates and keys: every user makes their own with mkcert (see "Install" in the README). NEVER upload them.
 orchestrator/broker/certs/*
 !orchestrator/broker/certs/README.md
 *.pem

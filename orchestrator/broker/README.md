@@ -8,7 +8,7 @@ and forwards it to the clients subscribed to that topic. serve.py starts it if i
 ```
   port 1883  plain MQTT, for the orchestrators (Python, paho-mqtt), on this PC only
   port 9001  secure WebSocket (wss), for VEB.js: a browser speaks MQTT only over WebSocket and the VEB.js page is
-             https, so it accepts only wss -> certificate for localhost made by mkcert (certs\, see Setup in the README of the main folder)
+             https, so it accepts only wss -> certificate for localhost made by mkcert (certs\, see "Install" in the README of the main folder)
 ```
 
 ## CLIENTS (they never talk to each other directly, everything passes through the broker):

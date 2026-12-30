@@ -1,0 +1,8 @@
+# The files that only the page of the links uses are left out of the ZIP of GitHub (Code > Download ZIP):
+# the ZIP contains the lines for a computer, that is orchestrator, line_std, line_amr, serve.py and network.json.
+.gitattributes         export-ignore
+.nojekyll              export-ignore
+index.html             export-ignore
+*_web.json             export-ignore
+orchestrator_web.js    export-ignore
+make_web_scenes.py     export-ignore

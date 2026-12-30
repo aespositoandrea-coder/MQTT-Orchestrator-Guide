@@ -1,2 +1,2 @@
-paho-mqtt
-openpyxl
+paho-mqtt>=2.0,<3
+openpyxl>=3.1,<4
