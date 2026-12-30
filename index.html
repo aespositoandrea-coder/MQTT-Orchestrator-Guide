@@ -50,9 +50,9 @@ orchestrator.onmessage = ({ data }) => {
         if (last) log.scrollTop = log.scrollHeight;
     }
     if (data.name) {
-        // VEB.js gives to the scene the last word of its address: ".js%6Fn?/NAME" is the file .json, opened with the name of this visitor
+        // VEB.js gives to the scene the last word of its address: "_web.js%6Fn?/NAME" is the file _web.json, opened with the name of this visitor
         const scene = site + folder + "/" + data.scene;
-        document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + scene + ".js%256Fn?/" + data.name + "&inputanim=" + scene
+        document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + scene + "_web.js%256Fn?/" + data.name + "&inputanim=" + scene
             + "_anim&inputenv=" + scene + "_env&inputconfig=" + site + "network_web&repoMod3d=" + site + "orchestrator/models/";
         status.textContent = "Loading the scene ...";
     }

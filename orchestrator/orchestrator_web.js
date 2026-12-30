@@ -21,11 +21,8 @@ async function start({ site, folder, file }) {
     python.FS.mkdirTree("/line");
     await copy("orchestrator/orchestrator.py", "/orchestrator/orchestrator.py");
     const network = JSON.parse(await copy("network_web.json", "/network.json"));
-    const line = JSON.parse(await copy(folder + "/" + encodeURIComponent(file), "/line/line.json"));
-    line.PAYLOAD = line.PAYLOAD.map(value => network.PAYLOAD.find(web => web.to == value.to && web.event.type == value.event.type) || value);
-    python.FS.writeFile("/line/line.json", JSON.stringify(line));
-    const scene = line.scene.replace(".json", "");
-    const { assets } = JSON.parse(await copy(folder + "/" + scene + ".json", "/line/" + scene + ".json"));
+    const scene = JSON.parse(await copy(folder + "/" + encodeURIComponent(file), "/line/line.json")).scene.replace(".json", "");
+    const { assets } = JSON.parse(await copy(folder + "/" + scene + "_web.json", "/line/" + scene + ".json"));        // see make_web_scenes.py
 
     python.runPython("import sys; sys.path.insert(0, '/orchestrator')");
     const orchestrator = python.pyimport("orchestrator");

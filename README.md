@@ -22,8 +22,8 @@ On the right there are the messages that the scene and the orchestrator exchange
 **How it works.** GitHub Pages gives the files of this repository, and everything runs in the browser of who opens the link: VEB.js runs the scene, and `orchestrator.py`,
 the same file used on a computer, runs with [Pyodide](https://pyodide.org), which is Python for the browser. They exchange real MQTT messages through a public broker,
 `broker.hivemq.com`, because a page cannot be a broker. Every page uses its own topic, so more people can use the links at the same time.
-The messages cross the internet and arrive some tens of milliseconds later than with a broker on the same computer. For this reason the conveyors in front
-of a robot are slower in this page (`network_web.json`): at full speed the part would stop too far from the gripper. The robots set the pace, so the lot is less than 10 s longer.
+The messages cross the internet, and sometimes one arrives late. In this page the sensor in front of a robot therefore stops its conveyor also by itself, as an interlock
+in a plant (scenes `*_web.json`, written by `orchestrator/make_web_scenes.py`). Everything else is decided by the orchestrator, as with a broker on the same computer.
 
 To run the lines with a local broker, or to change them, see [Setup](#setup-once-windows) and [Run](#run).
 
@@ -99,6 +99,7 @@ GRAFCET does not travel on MQTT: the messages are the ones of the course.
   orchestrator\
     orchestrator.py     THE ORCHESTRATOR, the same for every line: machines from the scene, grafcets, MQTT, log, Excel
     orchestrator_web.js runs orchestrator.py in the page of the links
+    make_web_scenes.py  writes the scenes of the page of the links (*_web.json): run it after a change of a scene
     broker\             configuration of the MQTT broker Mosquitto (1883 for the orchestrator, 9001 wss for VEB.js), certificates
     models\             3D models (.glb) of the scenes
   line_std\             line of the first part, with MQTT: B1 -> PP -> B2 -> B2E -> PP2 -> B3 -> B3E -> UR1 -> Box
