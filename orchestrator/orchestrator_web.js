@@ -37,15 +37,21 @@ async function start({ site, folder, file }) {
     orchestrator.client = { publish: (to, text) => client.publish(to, text, { qos }) };
 
     // VEB.js does not subscribe again if it opens the scene before it is connected, and then it receives nothing. So, before Play,
-    // a conveyor is asked to move at speed 0: if it answers the line is ready, if not the page opens the scene again.
+    // a conveyor is asked to move at speed 0: if it answers the line is ready, if not the page opens the scene again. The same if no
+    // state arrives in 30 s (then 60 s, 120 s ...): VEB.js waits for the broker 4 s only, and while it loads the scene they can be too few.
     const conveyor = assets.find(asset => asset.statechart && asset.type.endsWith("#Conveyor"));
     const ask = type => client.publish(topic, JSON.stringify({ to: conveyor.statechart.id, event: { type, payload: [{ variable: "velocity", value: [0, 0, 0] }] } }), { qos });
-    let ready = false, wait;
+    let ready = false, wait, patience = 30000;
+    const open = () => {                                          // the page opens the scene
+        postMessage({ scene, name });
+        wait = setTimeout(open, patience);
+        patience *= 2;
+    };
     const prove = ({ id, state }) => {
         if (id == "Controller") {
             clearTimeout(wait);
             if (state != "idle") ready = true;                    // Play already pressed: nothing more to prove
-            else wait = setTimeout(() => { ask("move"); wait = setTimeout(() => postMessage({ scene, name }), 4000); }, 1500);
+            else wait = setTimeout(() => { ask("move"); wait = setTimeout(open, 4000); }, 1500);
         } else if (id == conveyor.id && state == "moving") {
             clearTimeout(wait);
             ready = true;
@@ -74,7 +80,7 @@ async function start({ site, folder, file }) {
     client.on("connect", () => client.subscribe(topic + "/sensors", { qos }, () => {
         say("Orchestrator ready on " + network.MQTT.broker + " " + topic);
         cycle = setInterval(() => run(() => orchestrator.run_line()), 10);
-        postMessage({ scene, name });                             // now the page opens the scene
+        open();
     }));
 }
 
