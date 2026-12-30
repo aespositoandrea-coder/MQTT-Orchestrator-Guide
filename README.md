@@ -423,7 +423,7 @@ Now a StateChart describes what a machine **can do**, and the rules of the orche
 | Asset | Line | Change | Reason |
 |---|---|---|---|
 | Conveyors, robots, sensors, parts, box, grid | pick and place | none: same models, same positions | they worked, and the two versions can be compared |
-| Controller | both | new `ControlCabinet.glb` | it receives Play and holds the lot; VEB.js creates an asset only if it has a 3D model |
+| Controller | both | new `ControlCabinet.glb` | it receives Play and holds the lot |
 | Box | both | ten supports `BoxSupports.glb`, ten sensors `PresenceSensor.glb` | to count the parts that are really in the box |
 | B2, B2E, B3, B3E, PP, PP2 and their sensors | AMR | removed | the AMRs transport the parts |
 | UR1 | AMR | moved to the end of the conveyor, on a second pedestal | it loads the AMRs |
