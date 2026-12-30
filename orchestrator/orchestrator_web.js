@@ -21,7 +21,10 @@ async function start({ site, folder, file }) {
     python.FS.mkdirTree("/line");
     await copy("orchestrator/orchestrator.py", "/orchestrator/orchestrator.py");
     const network = JSON.parse(await copy("network_web.json", "/network.json"));
-    const scene = JSON.parse(await copy(folder + "/" + encodeURIComponent(file), "/line/line.json")).scene.replace(".json", "");
+    const line = JSON.parse(await copy(folder + "/" + encodeURIComponent(file), "/line/line.json"));
+    line.PAYLOAD = line.PAYLOAD.map(value => network.PAYLOAD.find(web => web.to == value.to && web.event.type == value.event.type) || value);
+    python.FS.writeFile("/line/line.json", JSON.stringify(line));
+    const scene = line.scene.replace(".json", "");
     await copy(folder + "/" + scene + ".json", "/line/" + scene + ".json");
 
     python.runPython("import sys; sys.path.insert(0, '/orchestrator')");
@@ -42,8 +45,8 @@ async function start({ site, folder, file }) {
         if (!orchestrator.over) return;
         clearInterval(cycle);
         orchestrator.save_excel();
-        const excel = scene + "_activities.xlsx";
-        postMessage({ over: orchestrator.over, excel, data: python.FS.readFile("/line/excel/" + excel) });
+        const excel = scene + "_activities.xlsx", log = scene + "_log.csv";
+        postMessage({ over: orchestrator.over, files: { [excel]: python.FS.readFile("/line/excel/" + excel), [log]: python.FS.readFile("/line/" + log) } });
         setTimeout(() => client.end(), 1000);
     };
     client.on("message", (from, payload) => run(() => orchestrator.on_message(python.toPy(JSON.parse(payload.toString())))));

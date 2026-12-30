@@ -57,9 +57,9 @@ orchestrator.onmessage = ({ data }) => {
         status.textContent = "Orchestrator ready: wait for the scene, then press Play. Keep this page visible.";
     }
     if (data.over) {
-        const excel = Object.assign(document.createElement("a"), { textContent: "Excel file", download: data.excel, href: URL.createObjectURL(new Blob([data.data])) });
-        const again = Object.assign(document.createElement("a"), { textContent: "Run again", href: "?line=" + folder });
-        status.replaceChildren(data.over + " \u00a0 ", excel, " \u00a0 ", again);
+        const link = (text, href, download) => Object.assign(document.createElement("a"), { textContent: text, href }, download && { download });
+        const [excel, messages] = Object.entries(data.files).map(([name, file], i) => link(["Excel file", "Log"][i], URL.createObjectURL(new Blob([file])), name));
+        status.replaceChildren(data.over + " \u00a0 ", excel, " \u00a0 ", messages, " \u00a0 ", link("Run again", "?line=" + folder));
     }
 };
 </script>
