@@ -22,8 +22,8 @@ On the right there are the messages that the scene and the orchestrator exchange
 **How it works.** GitHub Pages gives the files of this repository, and everything runs in the browser of who opens the link: VEB.js runs the scene, and `orchestrator.py`,
 the same file used on a computer, runs with [Pyodide](https://pyodide.org), which is Python for the browser. They exchange real MQTT messages through a public broker,
 `broker.hivemq.com`, because a page cannot be a broker. Every page uses its own topic, so more people can use the links at the same time.
-The messages cross the internet and arrive some tens of milliseconds later than with a broker on the same computer. For this reason the conveyors in front of a robot move
-at 80 mm/s in this page (`network_web.json`): at full speed the part could stop too far from the gripper. The robots set the pace, so the lot is only about 3 s longer.
+The messages cross the internet and arrive some tens of milliseconds later than with a broker on the same computer. For this reason the conveyors in front
+of a robot are slower in this page (`network_web.json`): at full speed the part would stop too far from the gripper. The robots set the pace, so the lot is less than 10 s longer.
 
 To run the lines with a local broker, or to change them, see [Setup](#setup-once-windows) and [Run](#run).
 

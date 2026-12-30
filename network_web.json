@@ -1,10 +1,10 @@
 {
   "comment": "Addresses for index.html. PAYLOAD: as in the file of a line; these values replace the ones of the line, because with a broker on the internet the conveyors in front of a robot must stop from a lower speed",
   "PAYLOAD": [
-    {"to": "stB1", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, -80]}]}},
-    {"to": "stB2E", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 80]}]}},
-    {"to": "stB3E", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 80]}]}},
-    {"to": "stB1_AMR", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, -80]}]}}
+    {"to": "stB1", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, -60]}]}},
+    {"to": "stB2E", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 60]}]}},
+    {"to": "stB3E", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, 30]}]}},
+    {"to": "stB1_AMR", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, -40]}]}}
   ],
   "MQTT": {
     "broker": "wss://broker.hivemq.com:8884/mqtt",
