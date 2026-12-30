@@ -1,0 +1,127 @@
+{
+ "comment": "B1_AMR -> UR1 loads the AMR at node L -> the AMRs go round -> UR2 unloads the AMR at node U -> Box",
+ "scene": "DFE_03_amr_mqtt.json",
+
+ "comment on PAYLOAD": "the values for the AMRs are calculated by orchestrator.py from the nodes of the scene (see AMR, step 41); UR1 and UR2 receive the number of the cell",
+ "PAYLOAD": [
+  {"to": "stB1_AMR", "event": {"type": "move", "payload": [{"variable": "velocity", "value": [0, 0, -200]}]}}
+ ],
+
+ "LINES": [
+  {"name": "conveyor to a robot",
+   "comment": "it stops with a part at the end",
+   "for": [{"conveyor": "B1_AMR", "sensor": "SensorPick"}],
+   "steps": [
+    {"step": 10, "name": "stopped, with a part at the end", "initial": true},
+    {"step": 11, "name": "moves", "action": "conveyor.move()"},
+    {"step": 12, "name": "stops", "action": "conveyor.stop()"}],
+   "transitions": [
+    {"from": 10, "to": 11, "if": "conveyor.stopped() and not sensor.detecting()"},
+    {"from": 11, "to": 12, "if": "conveyor.moving() and sensor.detecting()"},
+    {"from": 12, "to": 10, "if": "conveyor.stopped()"}]},
+
+  {"name": "AMR",
+   "comment": "steps 40: travels, steps 50: at node L UR1 loads it, steps 60: at node U UR2 unloads it; UR2.placed counts only the parts seen by the sensors of the box: SensorVolume = the ten sensors, in the order of the cells",
+   "comment on the robots": "as soon as UR1 or UR2 opens the fingers its state is moving_back_1, moving_back_2 ...: the AMR does not wait until the robot is back",
+   "comment on Controller.route": "calculated from the nodes of the scene (orchestrator.py, part 2): [node]['next'] = next node, ['turn'] = angle, ['payload'] = start, position, turnTime, moveTime",
+   "for": {"amr": "AMR"},
+   "steps": [
+    {"step": 40, "name": "at a node", "initial": true},
+    {"step": 41, "name": "travels to the next node", "action": "amr.rotation[1] += Controller.route[amr.node]['turn']; amr.move(Controller.route[amr.node]['payload'] + [{'variable': 'rotation', 'value': [0, round(amr.rotation[1], 4), 0]}])"},
+    {"step": 42, "name": "arrived", "action": "amr.node = Controller.route[amr.node]['next']"},
+    {"step": 49, "name": "fault", "action": "stop_line('FAULT', amr.id + ' does not end its movement')"},
+
+    {"step": 50, "name": "at L, waits for UR1"},
+    {"step": 51, "name": "UR1 takes a part", "part": "UR1.parts", "action": "UR1.move([{'variable': 'cell', 'value': amr.load + 1}]); UR1.parts += 1"},
+    {"step": 52, "name": "UR1 places it on the AMR", "part": "UR1.parts", "action": "amr.load += 1"},
+    {"step": 53, "name": "closes the clamps", "action": "amr.clamp()"},
+    {"step": 54, "name": "ready to leave"},
+    {"step": 57, "name": "fault", "action": "stop_line('FAULT', 'UR1 did not take the part at SensorPick')"},
+    {"step": 58, "name": "fault", "action": "stop_line('FAULT', 'SensorL does not see ' + amr.id)"},
+    {"step": 59, "name": "fault", "action": "stop_line('FAULT', 'UR1 does not end its movement')"},
+
+    {"step": 60, "name": "at U, opens the clamps", "action": "amr.release()"},
+    {"step": 61, "name": "waits for UR2"},
+    {"step": 62, "name": "UR2 takes a part to the box", "part": "UR2.parts", "action": "UR2.move([{'variable': 'cell', 'value': UR2.parts + 1}]); UR2.parts += 1; amr.load -= 1"},
+    {"step": 63, "name": "the part is in the box", "part": "UR2.parts", "action": "UR2.placed += 1"},
+    {"step": 68, "name": "fault", "action": "stop_line('FAULT', 'a part of ' + amr.id + ' is not in the box')"},
+    {"step": 69, "name": "fault", "action": "stop_line('FAULT', 'UR2 does not end its movement')"}],
+   "transitions": [
+    {"from": 40, "to": 41, "if": "amr.stopped() and amr.node not in ('L', 'U') and all(other.node != Controller.route[amr.node]['next'] for other in AMR)"},
+    {"from": 41, "to": 42, "if": "amr.stopped()"},
+    {"from": 42, "to": 40, "if": "True"},
+    {"from": 41, "to": 49, "if": "20s/X41"},
+
+    {"from": 40, "to": 50, "if": "amr.stopped() and amr.node == 'L' and SensorL.detecting()"},
+    {"from": 40, "to": 58, "if": "amr.stopped() and amr.node == 'L' and amr.seconds() > 3"},
+    {"from": 50, "to": 51, "if": "UR1.stopped() and SensorPick.detecting() and B1_AMR.stopped() and UR1.parts < Controller.lot and amr.load < amr.capacity"},
+    {"from": 51, "to": 52, "if": "not SensorPick.detecting()"},
+    {"from": 52, "to": 50, "if": "'back' in UR1.state or UR1.stopped()"},
+    {"from": 50, "to": 53, "if": "amr.load == amr.capacity or amr.load > 0 and UR1.parts == Controller.lot"},
+    {"from": 53, "to": 54, "if": "amr.stopped()"},
+    {"from": 51, "to": 57, "if": "UR1.stopped() and SensorPick.detecting()"},
+    {"from": 51, "to": 59, "if": "20s/X51"},
+    {"from": 52, "to": 59, "if": "20s/X52"},
+    {"from": 50, "to": 59, "if": "'back' in UR1.state and UR1.seconds() > 20"},
+    {"from": 53, "to": 49, "if": "20s/X53"},
+
+    {"from": 40, "to": 60, "if": "amr.stopped() and amr.node == 'U'"},
+    {"from": 60, "to": 61, "if": "amr.stopped() and SensorU.detecting()"},
+    {"from": 61, "to": 62, "if": "UR2.stopped() and amr.load > 0"},
+    {"from": 62, "to": 63, "if": "SensorVolume[UR2.parts - 1].detecting()"},
+    {"from": 63, "to": 61, "if": "'back' in UR2.state or UR2.stopped()"},
+    {"from": 62, "to": 68, "if": "UR2.stopped()"},
+    {"from": 61, "to": 54, "if": "amr.load == 0"},
+    {"from": 60, "to": 49, "if": "20s/X60"},
+    {"from": 62, "to": 69, "if": "20s/X62"},
+    {"from": 63, "to": 69, "if": "20s/X63"},
+    {"from": 61, "to": 69, "if": "'back' in UR2.state and UR2.seconds() > 20"},
+
+    {"from": 54, "to": 41, "if": "all(other.node != Controller.route[amr.node]['next'] for other in AMR)"}]},
+
+  {"name": "part at the first robot",
+   "comment": "until the robot has taken the whole lot, a part must arrive at the sensor within 10 seconds (in VEB.js it takes 1 s)",
+   "for": [{"sensor": "SensorPick", "robot": "UR1"}],
+   "steps": [
+    {"step": 70, "name": "a part is at the sensor, or the lot is over", "initial": true},
+    {"step": 71, "name": "waits for a part"},
+    {"step": 79, "name": "fault", "action": "stop_line('FAULT', 'no part arrives at ' + sensor.id)"}],
+   "transitions": [
+    {"from": 70, "to": 71, "if": "not sensor.detecting() and robot.parts < Controller.lot"},
+    {"from": 71, "to": 70, "if": "sensor.detecting()"},
+    {"from": 71, "to": 79, "if": "10s/X71"}]},
+
+  {"name": "answer",
+   "comment": "every machine must answer to an event within 3 seconds",
+   "for": {"machine": "Machine"},
+   "steps": [
+    {"step": 1, "name": "answers", "initial": true},
+    {"step": 2, "name": "fault", "action": "stop_line('FAULT', machine.id + ' does not answer: ' + machine.state)"}],
+   "transitions": [
+    {"from": 1, "to": 2, "if": "'sent' in machine.state and machine.seconds() > 3"}]},
+
+  {"name": "end of the lot",
+   "steps": [
+    {"step": 1, "name": "the line works", "initial": true},
+    {"step": 2, "name": "end", "action": "stop_line('END', '%d parts in the box' % UR2.placed)"}],
+   "transitions": [
+    {"from": 1, "to": 2, "if": "UR2.placed == Controller.lot and UR2.stopped()"}]}
+ ],
+
+ "STOP": [
+  {"comment": "conveyors: they stop at once",
+   "for": {"conveyor": "Conveyor"},
+   "if": "conveyor.moving() or conveyor.state == 'sent move'",
+   "action": "conveyor.stop()"},
+
+  {"comment": "UR1 and UR2: they end the step that they are doing and stay there, a part in the gripper is not released",
+   "for": {"robot": "MachineTool"},
+   "if": "robot.moving() or robot.state == 'sent move'",
+   "action": "robot.stop()"},
+
+  {"comment": "AMRs: if they are already travelling they reach the next node, then they stay there",
+   "for": {"amr": "AMR"},
+   "if": "amr.moving() or amr.state == 'sent move'",
+   "action": "amr.stop()"}
+ ]
+}
