@@ -15792,13 +15792,13 @@
    "position": [2269, 12.5, 1290], "rotation": [0, 0, 0], "placementRelTo": "building", "assignmentTo": ["UR2"],
    "statechart": {"id": "stSensorCell10", "initial": "Idle", "states": {"Idle": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorIdle"}, "on": {"OBJECT_DETECTED": "Detecting"}}, "Detecting": {"meta": {"type": "https://w3id.org/ontoeng/factory#SensorDetecting"}, "on": {"OBJECT_REMOVED": "Idle"}}}},
    "properties": {"mass": 0, "restitution": 0, "friction": 0, "MotionType": "STATIC", "isTrigger": true, "ORCHESTRATOR": "from the statechart: state Detecting = there is a part on the support of cell 10 of the box. In the rules: SensorVolume[9].detecting()"}},
-  {"id": "SensorL.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand35.glb", "unit": 1}],
-   "position": [375, 0, -1793.5], "rotation": [0, 0, 0], "placementRelTo": "building"},
-  {"id": "SensorL.Rx.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand53.glb", "unit": 1}],
-   "position": [373.5, 0, -1353.1], "rotation": [0, 0, 0], "placementRelTo": "building"},
-  {"id": "SensorU.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand35.glb", "unit": 1}],
-   "position": [2730, 0, 1100], "rotation": [0, 1.5708, 0], "placementRelTo": "building"},
-  {"id": "SensorU.Rx.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand53.glb", "unit": 1}],
-   "position": [3170.4, 0, 1101.8], "rotation": [0, 1.5708, 0], "placementRelTo": "building"}
+  {"id": "SensorL.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand.glb", "unit": 1}],
+   "position": [375, 0, -1795.9], "rotation": [0, 0, 0], "placementRelTo": "building"},
+  {"id": "SensorL.Rx.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStandReceiver.glb", "unit": 1}],
+   "position": [373.5, 0, -1354.8], "rotation": [0, 0, 0], "placementRelTo": "building"},
+  {"id": "SensorU.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStand.glb", "unit": 1}],
+   "position": [2727.6, 0, 1100], "rotation": [0, 1.5708, 0], "placementRelTo": "building"},
+  {"id": "SensorU.Rx.Stand", "type": "https://w3id.org/ontoeng/factory#Artifact", "representations": [{"file": "SensorStandReceiver.glb", "unit": 1}],
+   "position": [3168.75, 0, 1101.8], "rotation": [0, 1.5708, 0], "placementRelTo": "building"}
  ]
 }
