@@ -1,0 +1,14 @@
+﻿Experiment;Title;What changes;Expected;Result in simulation;Seconds from Play;orchestrator.py changed
+line_std;Reference, pick and place line;none;END 10 parts in the box;END 10 parts in the box;80.3;no
+line_amr;Reference, AMR line;none;END 10 parts in the box;END 10 parts in the box;84.6;no
+E03;Different route: nodes moved;scene: position of N3, N4 (z 1750 -> 1950) and of N5, N6 (x -450 -> -600);END 10 parts in the box;END 10 parts in the box;84.6;no
+E04;Different route: one node added;"scene: new node N8 (1900, -1548.5) between N1 and N2; successors of N1";END 10 parts in the box;END 10 parts in the box;85.1;no
+E05;Different route: nodes reconnected;scene: as E03, and successors of N3 from N4 to N5 (N4 is no longer in the route);END 10 parts in the box;END 10 parts in the box;84.6;no
+E06;One AMR more;scene: new asset AMR4 (copy of AMR3) at the node N7;END 10 parts in the box;END 10 parts in the box;84.6;no
+E07;One AMR less;scene: asset AMR3 removed;END 10 parts in the box;END 10 parts in the box;110.4;no
+E08;One conveyor more;"scene: conveyor B2M (304 mm) with SensorZ2M between B2 and B2E, 23 assets after it moved by 304 mm; rules: 1 line in PAYLOAD, 1 new row and 1 changed in LINES";END 10 parts in the box;END 10 parts in the box;82.3;no
+E09;Anomaly: a machine does not answer;scene: the StateChart of B2 receives move but does not change state;FAULT B2 does not answer;FAULT B2 does not answer: sent move;3.0;no
+E10;Anomaly: a part is not taken;scene: the fingers of PP do not close (grip1_Finger1, grip1_Finger2 = open position);FAULT PP did not take the part at SensorPick;FAULT PP did not take the part at SensorPick;5.2;no
+E11;Anomaly: a part does not arrive (missing);scene: part_10 removed, the lot is still 10;FAULT no part arrives at SensorPick;FAULT no part arrives at SensorPick;49.5;no
+E12;Anomaly: a part does not arrive (blocked);scene: a fixed block (Obstacle) on B2 at x = 1000;FAULT no part arrives at SensorStop;FAULT no part arrives at SensorStop;30.6;no
+E13;Anomaly: a part is lost during the transport;scene: load of AMR1 = 1 at the start, but no part is on it;FAULT a part of AMR1 is not in the box;FAULT a part of AMR1 is not in the box;24.4;no

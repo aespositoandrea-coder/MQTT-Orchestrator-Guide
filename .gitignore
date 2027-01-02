@@ -15,6 +15,10 @@ __pycache__/
 logs/
 *_log.csv
 
+# Runs of the experiments on this computer
+experiments/results/
+experiments/results.csv
+
 # Local only
 excel/
 ~$*

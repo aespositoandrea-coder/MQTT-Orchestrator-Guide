@@ -10,6 +10,7 @@
   header b { color: #1f4e79; }
   header a { color: #1f4e79; }
   header a.open { color: #222; font-weight: bold; text-decoration: none; }
+  #experiments a { margin-left: 5px; }
   #status { margin-left: auto; }
   main { flex: 1; display: flex; min-height: 0; }
   iframe { flex: 1; border: 0; min-width: 0; }
@@ -23,6 +24,7 @@
   <b>MQTT orchestrator</b>
   <a href="?line=line_std">Pick and place line</a>
   <a href="?line=line_amr">Line with AMRs</a>
+  <span id="experiments">Experiments:</span>
   <a href="https://github.com/aespositoandrea-coder/MQTT-Orchestrator-Guide">Repository</a>
   <span id="status">Loading the orchestrator ...</span>
 </header>
@@ -32,16 +34,20 @@
 </main>
 <script type="module">
 // A line = its folder and its file. The orchestrator runs in orchestrator_web.js, the scene in VEB.js; they talk only through the MQTT broker.
-const LINES = { line_std: "PAYLOAD&LINES_pick_and_place.json", line_amr: "PAYLOAD&LINES_amr.json" };
+const LINES = { line_std: ["line_std", "PAYLOAD&LINES_pick_and_place.json"], line_amr: ["line_amr", "PAYLOAD&LINES_amr.json"] };
+for (const { id, folder, rules, title } of await (await fetch("experiments/experiments.json")).json()) {       // ?line=E03 ... ?line=E13
+    LINES[id] = ["experiments/" + folder, rules + ".json"];
+    document.getElementById("experiments").append(Object.assign(document.createElement("a"), { textContent: id, title, href: "?line=" + id }));
+}
 
 const asked = new URLSearchParams(location.search).get("line");
-const folder = asked in LINES ? asked : "line_std";
+const line = asked in LINES ? asked : "line_std", [folder, file] = LINES[line];
 const site = new URL(".", location.href.split("?")[0]).href;       // the address of this page, on GitHub Pages
 const status = document.getElementById("status"), log = document.getElementById("log");
-document.querySelector(`a[href="?line=${folder}"]`).className = "open";
+document.querySelector(`a[href="?line=${line}"]`).className = "open";
 
 const orchestrator = new Worker("orchestrator/orchestrator_web.js", { type: "module" });
-orchestrator.postMessage({ site, folder, file: LINES[folder] });
+orchestrator.postMessage({ site, folder, file });
 orchestrator.onerror = () => status.textContent = "The orchestrator does not start: use an updated Chrome or Edge";
 orchestrator.onmessage = ({ data }) => {
     if (data.text) {
@@ -60,7 +66,7 @@ orchestrator.onmessage = ({ data }) => {
     if (data.over) {
         const link = (text, href, download) => Object.assign(document.createElement("a"), { textContent: text, href }, download && { download });
         const [excel, messages] = Object.entries(data.files).map(([name, file], i) => link(["Excel file", "Log"][i], URL.createObjectURL(new Blob([file])), name));
-        status.replaceChildren(data.over + " \u00a0 ", excel, " \u00a0 ", messages, " \u00a0 ", link("Run again", "?line=" + folder));
+        status.replaceChildren(data.over + " \u00a0 ", excel, " \u00a0 ", messages, " \u00a0 ", link("Run again", "?line=" + line));
     }
 };
 </script>

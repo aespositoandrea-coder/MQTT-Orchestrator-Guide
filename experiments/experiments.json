@@ -1,0 +1,112 @@
+[
+ {
+  "id": "E03",
+  "folder": "E03_route_nodes_moved",
+  "line": "line_amr",
+  "title": "Different route: nodes moved",
+  "change": "scene: position of N3, N4 (z 1750 -> 1950) and of N5, N6 (x -450 -> -600)",
+  "expected": "END 10 parts in the box",
+  "rules": "PAYLOAD&LINES_amr",
+  "scene": "DFE_03_amr_mqtt"
+ },
+ {
+  "id": "E04",
+  "folder": "E04_route_node_added",
+  "line": "line_amr",
+  "title": "Different route: one node added",
+  "change": "scene: new node N8 (1900, -1548.5) between N1 and N2; successors of N1",
+  "expected": "END 10 parts in the box",
+  "rules": "PAYLOAD&LINES_amr",
+  "scene": "DFE_03_amr_mqtt"
+ },
+ {
+  "id": "E05",
+  "folder": "E05_route_nodes_reconnected",
+  "line": "line_amr",
+  "title": "Different route: nodes reconnected",
+  "change": "scene: as E03, and successors of N3 from N4 to N5 (N4 is no longer in the route)",
+  "expected": "END 10 parts in the box",
+  "rules": "PAYLOAD&LINES_amr",
+  "scene": "DFE_03_amr_mqtt"
+ },
+ {
+  "id": "E06",
+  "folder": "E06_one_amr_more",
+  "line": "line_amr",
+  "title": "One AMR more",
+  "change": "scene: new asset AMR4 (copy of AMR3) at the node N7",
+  "expected": "END 10 parts in the box",
+  "rules": "PAYLOAD&LINES_amr",
+  "scene": "DFE_03_amr_mqtt"
+ },
+ {
+  "id": "E07",
+  "folder": "E07_one_amr_less",
+  "line": "line_amr",
+  "title": "One AMR less",
+  "change": "scene: asset AMR3 removed",
+  "expected": "END 10 parts in the box",
+  "rules": "PAYLOAD&LINES_amr",
+  "scene": "DFE_03_amr_mqtt"
+ },
+ {
+  "id": "E08",
+  "folder": "E08_one_conveyor_more",
+  "line": "line_std",
+  "title": "One conveyor more",
+  "change": "scene: conveyor B2M (304 mm) with SensorZ2M between B2 and B2E, 23 assets after it moved by 304 mm; rules: 1 line in PAYLOAD, 1 new row and 1 changed in LINES",
+  "expected": "END 10 parts in the box",
+  "rules": "PAYLOAD&LINES_pick_and_place",
+  "scene": "DFE_03_std"
+ },
+ {
+  "id": "E09",
+  "folder": "E09_machine_does_not_answer",
+  "line": "line_std",
+  "title": "Anomaly: a machine does not answer",
+  "change": "scene: the StateChart of B2 receives move but does not change state",
+  "expected": "FAULT B2 does not answer",
+  "rules": "PAYLOAD&LINES_pick_and_place",
+  "scene": "DFE_03_std"
+ },
+ {
+  "id": "E10",
+  "folder": "E10_part_not_taken",
+  "line": "line_std",
+  "title": "Anomaly: a part is not taken",
+  "change": "scene: the fingers of PP do not close (grip1_Finger1, grip1_Finger2 = open position)",
+  "expected": "FAULT PP did not take the part at SensorPick",
+  "rules": "PAYLOAD&LINES_pick_and_place",
+  "scene": "DFE_03_std"
+ },
+ {
+  "id": "E11",
+  "folder": "E11_part_missing",
+  "line": "line_std",
+  "title": "Anomaly: a part does not arrive (missing)",
+  "change": "scene: part_10 removed, the lot is still 10",
+  "expected": "FAULT no part arrives at SensorPick",
+  "rules": "PAYLOAD&LINES_pick_and_place",
+  "scene": "DFE_03_std"
+ },
+ {
+  "id": "E12",
+  "folder": "E12_part_blocked",
+  "line": "line_std",
+  "title": "Anomaly: a part does not arrive (blocked)",
+  "change": "scene: a fixed block (Obstacle) on B2 at x = 1000",
+  "expected": "FAULT no part arrives at SensorStop",
+  "rules": "PAYLOAD&LINES_pick_and_place",
+  "scene": "DFE_03_std"
+ },
+ {
+  "id": "E13",
+  "folder": "E13_part_lost_on_amr",
+  "line": "line_amr",
+  "title": "Anomaly: a part is lost during the transport",
+  "change": "scene: load of AMR1 = 1 at the start, but no part is on it",
+  "expected": "FAULT a part of AMR1 is not in the box",
+  "rules": "PAYLOAD&LINES_amr",
+  "scene": "DFE_03_amr_mqtt"
+ }
+]
