@@ -29,7 +29,7 @@ Open a link in Chrome or Edge on a computer, wait for "Ready" (about 30 s), pres
 
 GitHub Pages only gives files, it cannot run a server. For this reason:
 
-- **No broker of its own:** the messages pass through a public broker on the internet, `broker.hivemq.com`, port 8884. Delays change from 20 ms to more than 0.5 s, so the times of a run are not reliable and a line can stop with a FAULT: press "Run again".
+- **No broker of its own:** the messages pass through a public broker on the internet, `broker.hivemq.com`, port 8884. Delays change from 20 ms to more than 0.5 s, so the times of a run are not reliable and a line can stop with a FAULT, in this case press "Run again".
 - **No Python on a server:** `serve.py` is not used, and `orchestrator.py` runs in the browser of who opens the link.
 - **Scenes slightly different:** because of the delays, the sensor in front of a robot also stops its conveyor by itself.
 - **Nothing can be changed,** and everybody can read the messages of the public broker.
