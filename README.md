@@ -1,7 +1,7 @@
 # MQTT orchestrator for production lines
 
 One Python program, `orchestrator.py`, controls a production line in VEB.js with MQTT messages.
-First part of the project: [DFE-project-work](https://github.com/aespositoandrea-coder/DFE-project-work). Rules, addresses and new lines: [GUIDE.md](GUIDE.md).
+First part of the project: [DFE-project-work](https://github.com/aespositoandrea-coder/DFE-project-work). Folders, files and Excel file: [GUIDE.md](GUIDE.md).
 
 Author: Andrea Esposito.
 
@@ -82,5 +82,5 @@ After a change of 9001 or 1883 close the broker with `Stop-Process -Name mosquit
 | `orchestrator/models/` | 3D models |
 | `line_std/`, `line_amr/` | the two lines: scene for VEB.js (`DFE_03_*.json`) and rules (`PAYLOAD&LINES_*.json`) |
 | `experiments/` | the 11 experiments, each one with its scene, its rules and its `serve.py` |
-| `GUIDE.md` | syntax of the rules, addresses, how to change or add a line |
+| `GUIDE.md` | folders and files in detail, Excel file |
 | `index.html`, `network_web.json`, `*_web.json`, `orchestrator/orchestrator_web.js`, `orchestrator/make_web_scenes.py` | only for the links |
