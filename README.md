@@ -47,6 +47,7 @@ Install, only once:
    ```
    python -m pip install paho-mqtt openpyxl
    cd orchestrator\broker
+   mkdir certs
    .\mkcert.exe -install
    .\mkcert.exe -cert-file certs\localhost.pem -key-file certs\localhost-key.pem localhost 127.0.0.1
    ```

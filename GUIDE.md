@@ -56,3 +56,5 @@ Every run writes the file again: to keep it, copy it to another folder. Close it
 |---|---|
 | `<scene>_log.csv` | all the messages and the steps with their time, written again at every run |
 | `logs/<date>_<END or FAULT>/` | log, scene and rules of a run: these are kept |
+
+For an experiment the result is also added to `experiments/results.csv`, and log, Excel file, scene and rules are copied to `experiments/results/`. Close `results.csv` in Excel before the next run.
