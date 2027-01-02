@@ -1,9 +1,9 @@
 # MQTT orchestrator for production lines
 
-One Python program, `orchestrator.py`, controls a production line in VEB.js with MQTT messages. It reads the machines from the scene and the rules from a JSON file, so it is the same for every line.
+One Python program, `orchestrator.py`, controls a production line in VEB.js with MQTT messages.
 First part of the project: [DFE-project-work](https://github.com/aespositoandrea-coder/DFE-project-work). Rules, addresses and new lines: [GUIDE.md](GUIDE.md).
 
-Digital Factory, Prof. M. Urgo and W. Terkaj, Politecnico di Milano, A.Y. 2026/27. Author: Andrea Esposito.
+Author: Andrea Esposito.
 
 ## Start a scene from GitHub
 
