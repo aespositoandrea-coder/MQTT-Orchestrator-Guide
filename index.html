@@ -46,8 +46,8 @@ const site = new URL(".", location.href.split("?")[0]).href;       // the addres
 const status = document.getElementById("status"), log = document.getElementById("log");
 document.querySelector(`a[href="?line=${line}"]`).className = "open";
 
-const orchestrator = new Worker("orchestrator/orchestrator_web.js", { type: "module" });
-orchestrator.postMessage({ site, folder, file });
+const orchestrator = new Worker("orchestrator/web/orchestrator_web.js", { type: "module" });
+orchestrator.postMessage({ site, line, folder, file });
 orchestrator.onerror = () => status.textContent = "The orchestrator does not start: use an updated Chrome or Edge";
 orchestrator.onmessage = ({ data }) => {
     if (data.text) {
@@ -56,10 +56,10 @@ orchestrator.onmessage = ({ data }) => {
         if (last) log.scrollTop = log.scrollHeight;
     }
     if (data.name) {
-        // VEB.js gives to the scene the last word of its address: "_web.js%6Fn?/NAME" is the file _web.json, opened with the name of this visitor
-        const scene = site + folder + "/" + data.scene;
-        document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + scene + "_web.js%256Fn?/" + data.name + "&inputanim=" + scene
-            + "_anim&inputenv=" + scene + "_env&inputconfig=" + site + "network_web&repoMod3d=" + site + "orchestrator/models/";
+        // VEB.js gives to the scene the last word of its address: "E03.js%6Fn?/NAME" is the file E03.json, opened with the name of this visitor
+        const scene = site + "orchestrator/web/scenes/" + line, models = site + "orchestrator/models/";
+        document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + scene + ".js%256Fn?/" + data.name + "&inputanim=" + models
+            + "play&inputenv=" + models + "view&inputconfig=" + site + "orchestrator/web/network_web&repoMod3d=" + models;
         status.textContent = "Loading the scene ...";
     }
     if (data.ready) status.textContent = "Ready: press Play in the scene and keep this page visible.";

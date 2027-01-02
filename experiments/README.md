@@ -22,8 +22,4 @@ Each folder is a copy of `line_std` or `line_amr` with one change. Orchestrator,
 
 Without changes: pick and place line 80.3 s in simulation and 84.3 s in VEB.js, line with AMRs 84.6 s and 88.7-92.9 s. The times are from Play; the ones in VEB.js were measured on 30 December 2026 with the public broker.
 
-| File | What it is for |
-|---|---|
-| `run_experiment.py` | the program used by every `serve.py` of this folder |
-| `experiments.json` | list of the experiments |
-| `results_simulation.csv`, `results_vebjs.csv` | results |
+`run_experiment.py` is the program used by every `serve.py` of this folder, `experiments.json` is the list of the experiments.

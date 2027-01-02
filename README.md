@@ -45,7 +45,7 @@ Install, only once:
 2. Download [mkcert](https://github.com/FiloSottile/mkcert/releases), rename it `mkcert.exe` and put it in `orchestrator\broker`.
 3. In a terminal, in the folder of the repository:
    ```
-   python -m pip install -r requirements.txt
+   python -m pip install paho-mqtt openpyxl
    cd orchestrator\broker
    .\mkcert.exe -install
    .\mkcert.exe -cert-file certs\localhost.pem -key-file certs\localhost-key.pem localhost 127.0.0.1
@@ -74,13 +74,11 @@ After a change of 9001 or 1883 close the broker with `Stop-Process -Name mosquit
 
 | File or folder | What it is for |
 |---|---|
+| `orchestrator/` | the orchestrator `orchestrator.py`, the same for every line, with the broker and the 3D models that it needs |
+| `line_std/` | pick and place line: scene and rules |
+| `line_amr/` | line with AMRs: scene and rules |
+| `experiments/` | the 11 experiments: scene and rules of each one, with its `serve.py` |
 | `serve.py` | starts everything on your computer |
 | `network.json` | addresses and ports |
-| `requirements.txt` | Python packages |
-| `orchestrator/orchestrator.py` | the orchestrator, the same for every line |
-| `orchestrator/broker/` | configuration of the broker Mosquitto and certificates |
-| `orchestrator/models/` | 3D models |
-| `line_std/`, `line_amr/` | the two lines: scene for VEB.js (`DFE_03_*.json`) and rules (`PAYLOAD&LINES_*.json`) |
-| `experiments/` | the 11 experiments, each one with its scene, its rules and its `serve.py` |
-| `GUIDE.md` | folders and files in detail, Excel file |
-| `index.html`, `network_web.json`, `*_web.json`, `orchestrator/orchestrator_web.js`, `orchestrator/make_web_scenes.py` | only for the links |
+| `GUIDE.md` | files in detail and Excel file |
+| `index.html`, `orchestrator/web/` | only for the links, not in the ZIP |

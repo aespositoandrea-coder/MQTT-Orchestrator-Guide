@@ -20,6 +20,7 @@ import threading
 import time
 import webbrowser
 
+sys.dont_write_bytecode = True                          # no folders __pycache__
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "orchestrator"))
 from orchestrator import NETWORK, connect, parts_of
 
@@ -29,8 +30,8 @@ LINES = {                                               # folder -> file of the 
     "line_std": ("PAYLOAD&LINES_pick_and_place", "DFE_03_std"),
     "line_amr": ("PAYLOAD&LINES_amr", "DFE_03_amr_mqtt"),
 }
-VEBJS = ("https://digital-factory.io/vebjs/?inputscene={web}/{folder}/{scene}&inputanim={web}/{folder}/{scene}_anim"
-         "&inputenv={web}/{folder}/{scene}_env&inputconfig={web}/network&repoMod3d={web}/orchestrator/models/")
+VEBJS = ("https://digital-factory.io/vebjs/?inputscene={web}/{folder}/{scene}&inputanim={web}/orchestrator/models/play"
+         "&inputenv={web}/orchestrator/models/view&inputconfig={web}/network&repoMod3d={web}/orchestrator/models/")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

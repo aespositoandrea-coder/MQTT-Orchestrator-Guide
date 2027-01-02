@@ -3,38 +3,35 @@
 ## Folders
 
 ```
-serve.py             starts everything on your computer
-network.json         addresses and ports
-requirements.txt     Python packages to install
 orchestrator/        the same for every line
    orchestrator.py      decides when every machine moves
    broker/              settings of Mosquitto, the program that delivers the MQTT messages
-   models/              3D models of the machines
+   models/              3D models, what Play does (play.json), cameras and lights (view.json)
 line_std/            pick and place line
 line_amr/            line with AMRs
 experiments/         11 copies of the two lines, each one with a change and its own serve.py
+serve.py             starts everything on your computer
+network.json         addresses and ports
 ```
+
+`index.html` and `orchestrator/web/` are only for the links of GitHub.
 
 ## Files of a line
 
-Every line has the same files in its folder. To change a line, change these files and not `orchestrator.py`.
+A line is made of two files. To change a line, change these files and not `orchestrator.py`.
 
 | File | What it contains |
 |---|---|
-| `PAYLOAD&LINES_<line>.json` | the **rules**: when every machine moves and with which values |
-| `<scene>.json` | the **scene**: machines, positions and movements (StateCharts) |
-| `<scene>_anim.json` | what the Play button does: it starts the Controller |
-| `<scene>_env.json` | cameras, lights and physics |
-| `<scene>_web.json` | the scene for the links of GitHub, not used on your computer |
+| `DFE_03_....json` | the **scene**: machines, positions and movements (StateCharts) |
+| `PAYLOAD&LINES_....json` | the **rules**: when every machine moves and with which values |
 
-`<scene>` is `DFE_03_std` for the pick and place line and `DFE_03_amr_mqtt` for the line with AMRs.
 How a rule is written is explained by the comments of `orchestrator.py`, sections 1 and 3.
 
 ## Excel file
 
 **When:** the orchestrator creates it by itself at the end of every run, when END or FAULT appears. If the run is closed with `CTRL+C` it is not created.
 
-**Name:** name of the scene + `_activities.xlsx`.
+**Name:** name of the scene + `_activities.xlsx`. The folder `excel` is created at the first run.
 
 | Run | File |
 |---|---|

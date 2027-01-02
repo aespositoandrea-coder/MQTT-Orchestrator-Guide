@@ -10,6 +10,7 @@ orchestrator, the broker, the addresses and the 3D models are the ones of the ma
 import os
 import sys
 
+sys.dont_write_bytecode = True
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(FOLDER))
 from run_experiment import start

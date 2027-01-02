@@ -6,7 +6,7 @@ import mqtt from "https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.esm.js";
 const say = text => postMessage({ text });                        // a line in the log of the page
 const stop = error => say(String(error.message || error).trim().split("SystemExit: ").pop());
 
-async function start({ site, folder, file }) {
+async function start({ site, line, folder, file }) {
     say("Loading Python ...");
     const python = await loadPyodide({ stdout: say, stderr: say });
     await python.loadPackage("micropip");
@@ -20,9 +20,9 @@ async function start({ site, folder, file }) {
     python.FS.mkdirTree("/orchestrator");
     python.FS.mkdirTree("/line");
     await copy("orchestrator/orchestrator.py", "/orchestrator/orchestrator.py");
-    const network = JSON.parse(await copy("network_web.json", "/network.json"));
+    const network = JSON.parse(await copy("orchestrator/web/network_web.json", "/network.json"));
     const scene = JSON.parse(await copy(folder + "/" + encodeURIComponent(file), "/line/line.json")).scene.replace(".json", "");
-    const { assets } = JSON.parse(await copy(folder + "/" + scene + "_web.json", "/line/" + scene + ".json"));        // see make_web_scenes.py
+    const { assets } = JSON.parse(await copy("orchestrator/web/scenes/" + line + ".json", "/line/" + scene + ".json"));        // see make_web_scenes.py
 
     python.runPython("import sys; sys.path.insert(0, '/orchestrator')");
     const orchestrator = python.pyimport("orchestrator");
