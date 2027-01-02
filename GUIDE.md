@@ -6,11 +6,11 @@
 orchestrator/        the same for every line
    orchestrator.py      decides when every machine moves
    broker/              settings of Mosquitto, the program that delivers the MQTT messages
-   models/              3D models, what Play does (play.json), cameras and lights (view.json)
+models/              3D models of all the scenes
 line_std/            pick and place line
 line_amr/            line with AMRs
-experiments/         11 copies of the two lines, each one with a change and its own serve.py
-serve.py             starts everything on your computer
+experiments/         11 copies of the two lines, each one with a change
+serve.py             starts the two lines together
 network.json         addresses and ports
 ```
 
@@ -18,12 +18,15 @@ network.json         addresses and ports
 
 ## Files of a line
 
-A line is made of two files. To change a line, change these files and not `orchestrator.py`.
+Each folder of a line or of an experiment has these files. To change a line, change the first two and not `orchestrator.py`.
 
 | File | What it contains |
 |---|---|
 | `DFE_03_....json` | the **scene**: machines, positions and movements (StateCharts) |
 | `PAYLOAD&LINES_....json` | the **rules**: when every machine moves and with which values |
+| `DFE_03_..._anim.json` | what the button Play does: it sends `start` to the scene |
+| `DFE_03_..._env.json` | cameras, lights and background |
+| `serve.py` | starts this scene: open it and press the run button |
 
 How a rule is written is explained by the comments of `orchestrator.py`, sections 1 and 3.
 

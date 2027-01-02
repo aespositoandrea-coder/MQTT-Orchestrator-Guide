@@ -57,9 +57,9 @@ orchestrator.onmessage = ({ data }) => {
     }
     if (data.name) {
         // VEB.js gives to the scene the last word of its address: "E03.js%6Fn?/NAME" is the file E03.json, opened with the name of this visitor
-        const scene = site + "orchestrator/web/scenes/" + line, models = site + "orchestrator/models/";
-        document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + scene + ".js%256Fn?/" + data.name + "&inputanim=" + models
-            + "play&inputenv=" + models + "view&inputconfig=" + site + "orchestrator/web/network_web&repoMod3d=" + models;
+        const scene = site + folder + "/" + data.scene;
+        document.getElementById("scene").src = "https://digital-factory.io/vebjs/?inputscene=" + site + "orchestrator/web/scenes/" + line + ".js%256Fn?/" + data.name
+            + "&inputanim=" + scene + "_anim&inputenv=" + scene + "_env&inputconfig=" + site + "orchestrator/web/network_web&repoMod3d=" + site + "models/";
         status.textContent = "Loading the scene ...";
     }
     if (data.ready) status.textContent = "Ready: press Play in the scene and keep this page visible.";

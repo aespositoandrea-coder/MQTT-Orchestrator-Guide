@@ -2,8 +2,7 @@
 serve.py - starts everything: MQTT broker, web server for VEB.js, one orchestrator for each line, scenes in the browser.
 The addresses (protocol, host and port) are in network.json. What is not on this computer is not started, only used.
 
-  python serve.py                      both lines
-  python serve.py line_std             only one line
+This file starts the two lines together. To start one scene alone, open the serve.py in its folder.
 The terminal shows every message that passes through the MQTT broker:
   state   from the scene to the orchestrator
   EVENT   from the orchestrator to the scene
@@ -30,8 +29,8 @@ LINES = {                                               # folder -> file of the 
     "line_std": ("PAYLOAD&LINES_pick_and_place", "DFE_03_std"),
     "line_amr": ("PAYLOAD&LINES_amr", "DFE_03_amr_mqtt"),
 }
-VEBJS = ("https://digital-factory.io/vebjs/?inputscene={web}/{folder}/{scene}&inputanim={web}/orchestrator/models/play"
-         "&inputenv={web}/orchestrator/models/view&inputconfig={web}/network&repoMod3d={web}/orchestrator/models/")
+VEBJS = ("https://digital-factory.io/vebjs/?inputscene={web}/{folder}/{scene}&inputanim={web}/{folder}/{scene}_anim"
+         "&inputenv={web}/{folder}/{scene}_env&inputconfig={web}/network&repoMod3d={web}/models/")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -135,15 +134,20 @@ def start_line(folder):
             shutil.copy(folder + "/" + file, run)
 
 
-if __name__ == "__main__":
+def start(folders):
+    """starts the lines of these folders and waits for CTRL+C"""
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     start_web_server(Handler)
     start_broker()
     show_messages()
-    for folder in sys.argv[1:] or LINES:
+    for folder in folders:
         threading.Thread(target=start_line, args=(folder,), daemon=True).start()
     try:
         while True:
             time.sleep(1)
     except KeyboardInterrupt:
         print("Stopped")
+
+
+if __name__ == "__main__":
+    start(LINES)

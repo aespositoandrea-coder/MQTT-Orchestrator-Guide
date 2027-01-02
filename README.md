@@ -54,7 +54,7 @@ Install, only once:
 
 Run:
 
-1. Open `serve.py` in VS Code and press the run button: it starts broker, web server and orchestrators, and opens the two lines. If the browser asks to reach devices on the local network, allow it. For an experiment open the `serve.py` in its folder, one at a time.
+1. Every scene has its own `serve.py`: open the one in its folder (`line_std`, `line_amr` or a folder of `experiments`) in VS Code and press the run button. It starts broker, web server and orchestrator, and opens the scene. If the browser asks to reach devices on the local network, allow it. Run one at a time; to have the two lines together use the `serve.py` of the main folder.
 2. Press **Play** in VEB.js and keep the page visible until END or FAULT.
 3. To stop: `CTRL+C` in the terminal.
 
@@ -74,11 +74,12 @@ After a change of 9001 or 1883 close the broker with `Stop-Process -Name mosquit
 
 | File or folder | What it is for |
 |---|---|
-| `orchestrator/` | the orchestrator `orchestrator.py`, the same for every line, with the broker and the 3D models that it needs |
-| `line_std/` | pick and place line: scene and rules |
-| `line_amr/` | line with AMRs: scene and rules |
+| `orchestrator/` | the orchestrator `orchestrator.py`, the same for every line, with the broker |
+| `models/` | the 3D models of all the scenes |
+| `line_std/` | pick and place line: scene, rules and its `serve.py` |
+| `line_amr/` | line with AMRs: scene, rules and its `serve.py` |
 | `experiments/` | the 11 experiments: scene and rules of each one, with its `serve.py` |
-| `serve.py` | starts everything on your computer |
+| `serve.py` | starts the two lines together; the other `serve.py` files use it |
 | `network.json` | addresses and ports |
 | `GUIDE.md` | files in detail and Excel file |
 | `index.html`, `orchestrator/web/` | only for the links, not in the ZIP |
